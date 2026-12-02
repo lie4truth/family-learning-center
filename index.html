@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7ff">
+  <meta name="description" content="一个属于孩子的家庭学习与探索空间">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <title>小小探索家 · 家庭学习中心</title>
+  <style>
+    :root{--ink:#25324a;--muted:#73809a;--paper:#f5f7ff;--card:#fff;--blue:#4778e8;--line:#e9edf6}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 8% 0%,#e9f1ff 0,transparent 34%),radial-gradient(circle at 100% 25%,#fff0df 0,transparent 28%),var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+    .wrap{width:min(980px,100%);margin:auto;padding:22px 18px calc(34px + env(safe-area-inset-bottom))}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px 22px}
+    .brand{display:flex;align-items:center;gap:11px}.logo{width:48px;height:48px;border-radius:17px;background:linear-gradient(145deg,#5b8df5,#8b78ed);display:grid;place-items:center;color:white;font-size:26px;box-shadow:0 8px 20px #6d8ee544}
+    h1{font-size:clamp(21px,4vw,28px);margin:0;letter-spacing:.02em}.sub{font-size:12px;color:var(--muted);margin-top:4px}
+    .status{font-size:12px;padding:8px 11px;border-radius:99px;background:#fff;border:1px solid var(--line);color:#64718b;white-space:nowrap}
+    .hero{position:relative;overflow:hidden;border-radius:28px;padding:25px 24px;background:linear-gradient(115deg,#456fdb,#7a83e9 65%,#a18ae8);color:#fff;box-shadow:0 15px 35px #647dd52b}
+    .hero:after{content:"✦";position:absolute;right:8%;top:-28px;font-size:140px;color:#ffffff20;transform:rotate(12deg)}
+    .hero h2{font-size:clamp(23px,5vw,34px);margin:0 0 8px;position:relative;z-index:1}.hero p{margin:0;max-width:550px;line-height:1.7;color:#eef1ff;font-size:14px;position:relative;z-index:1}
+    .hero-foot{display:flex;align-items:center;gap:8px;margin-top:19px;font-size:12px;color:#eef1ff;position:relative;z-index:1}.spark{background:#ffffff24;padding:7px 10px;border-radius:99px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin:27px 2px 13px}.section-head h3{margin:0;font-size:18px}.section-head span{font-size:12px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .tile{background:var(--card);border:1px solid #edf0f7;border-radius:22px;padding:17px;text-align:left;min-height:154px;box-shadow:0 5px 18px #35466b08;position:relative;overflow:hidden}
+    .tile:active{transform:scale(.985)}.tile-top{display:flex;justify-content:space-between;align-items:start}.emoji{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:26px}
+    .tag{font-size:10px;padding:5px 8px;border-radius:99px;background:#f2f4f9;color:#7a8499}.tile h4{font-size:17px;margin:13px 0 5px}.tile p{font-size:12px;color:var(--muted);margin:0;line-height:1.55}.arrow{position:absolute;right:17px;bottom:17px;color:#aab3c4;font-size:19px}
+    .blue{background:#eaf1ff}.orange{background:#fff1e2}.green{background:#e8f7ee}.purple{background:#f1ebff}.pink{background:#ffedf2}.yellow{background:#fff7db}
+    .wide{grid-column:1/-1;min-height:112px;display:flex;align-items:center;gap:15px}.wide .emoji{flex:none}.wide h4{margin:0 0 5px}.wide .tile-top{display:block}
+    .progress{background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px;margin-top:22px}.progress-row{display:flex;justify-content:space-between;align-items:center;font-size:13px}.bar{height:8px;background:#edf0f7;border-radius:99px;margin-top:12px;overflow:hidden}.bar i{display:block;width:0;height:100%;background:linear-gradient(90deg,#5d8df0,#9b83ed);border-radius:99px;transition:width .3s}
+    .quick{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}.quick button{border:1px solid var(--line);background:#fff;color:#65718a;border-radius:99px;padding:9px 12px;font-size:12px}
+    footer{text-align:center;color:#9aa4b6;font-size:11px;padding:24px 0 4px;line-height:1.8}
+    .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#26334d;color:white;padding:11px 16px;border-radius:99px;font-size:13px;transition:.25s;z-index:5;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .modal{position:fixed;inset:0;background:#18233c66;display:none;align-items:end;justify-content:center;padding:14px;z-index:10}.modal.show{display:flex}.sheet{background:white;border-radius:24px 24px 18px 18px;padding:22px;max-width:520px;width:100%;box-shadow:0 15px 50px #1113}.sheet h3{margin:0 0 9px}.sheet p,.sheet li{font-size:13px;line-height:1.7;color:#66728a}.sheet button{border:0;background:#4778e8;color:white;padding:12px 17px;border-radius:13px;font-weight:600;width:100%;margin-top:8px}
+    @media(min-width:680px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wide{grid-column:auto;display:block;min-height:154px}.wide .emoji{margin-bottom:12px}.wide h4{margin:0 0 5px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">✦</div><div><h1>小小探索家</h1><div class="sub">MY LITTLE LEARNING WORLD</div></div></div>
+    <div class="status" id="netStatus">● 正在检查</div>
+  </header>
+  <section class="hero">
+    <h2>今天，想探索什么？</h2>
+    <p>每一次阅读、发现和动手尝试，都是一次小小的冒险。选一个喜欢的主题，开始今天的探索吧！</p>
+    <div class="hero-foot"><span class="spark">🌱 好奇心正在生长</span><span class="spark">🏡 属于自己的学习空间</span></div>
+  </section>
+  <div class="section-head"><h3>探索分类</h3><span>选择一个入口开始</span></div>
+  <main class="grid">
+    <button class="tile" data-app="chinese"><div class="tile-top"><div class="emoji blue">📖</div><span class="tag">语言 · 文化</span></div><h4>汉字与国学</h4><p>识字、朗读、古诗与经典启蒙</p><span class="arrow">↗</span></button>
+    <button class="tile" data-app="english"><div class="tile-top"><div class="emoji orange">🔤</div><span class="tag">语言 · 阅读</span></div><h4>英语启蒙</h4><p>认识单词，听一听，说一说，读故事</p><span class="arrow">↗</span></button>
+    <button class="tile" data-app="science"><div class="tile-top"><div class="emoji green">🔬</div><span class="tag">科学 · 发现</span></div><h4>科学实验室</h4><p>观察自然，认识世界，探索为什么</p><span class="arrow">↗</span></button>
+    <button class="tile" data-app="archaeology"><div class="tile-top"><div class="emoji purple">🦴</div><span class="tag">历史 · 游戏</span></div><h4>考古探险</h4><p>挖掘遗迹，寻找化石与古代宝藏</p><span class="arrow">↗</span></button>
+    <button class="tile" data-app="math"><div class="tile-top"><div class="emoji yellow">🧩</div><span class="tag">逻辑 · 数学</span></div><h4>数学乐园</h4><p>数字、图形、规律与思维挑战</p><span class="arrow">↗</span></button>
+    <button class="tile" data-app="art"><div class="tile-top"><div class="emoji pink">🎨</div><span class="tag">艺术 · 创造</span></div><h4>创意工坊</h4><p>涂鸦、音乐、故事与想象力</p><span class="arrow">↗</span></button>
+    <button class="tile wide" data-app="library"><div class="emoji blue">🧰</div><div><h4>我的探索收藏</h4><p>未来可以放入更多小游戏、阅读材料和互动作品</p></div><span class="arrow">↗</span></button>
+  </main>
+  <section class="progress">
+    <div class="progress-row"><strong>✨ 我的探索足迹</strong><span id="count">已探索 0 次</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="quick"><button id="installHelp">📲 添加到 iPad 主屏幕</button><button id="offlineHelp">📡 如何离线使用</button><button id="reset">↺ 清空本机足迹</button></div>
+  </section>
+  <footer>小小探索家 · 家庭学习中心<br>学习记录仅保存在当前设备的浏览器中</footer>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="sheet"><h3 id="modalTitle">使用提示</h3><div id="modalBody"></div><button id="closeModal">知道了</button></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const toast=(s)=>{const t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)};
+function showModal(title,html){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=html;$('#modal').classList.add('show')}
+function stats(){let n=Number(localStorage.getItem('littleExplorerVisits')||0);$('#count').textContent=`已探索 ${n} 次`;$(`#bar`).style.width=Math.min(100,n*5)+'%'}
+document.querySelectorAll('[data-app]').forEach(b=>b.addEventListener('click',()=>{let id=b.dataset.app;let names={chinese:'汉字与国学',english:'英语启蒙',science:'科学实验室',archaeology:'考古探险',math:'数学乐园',art:'创意工坊',library:'我的探索收藏'};let n=Number(localStorage.getItem('littleExplorerVisits')||0)+1;localStorage.setItem('littleExplorerVisits',n);stats();showModal(names[id],`<p>这里是「${names[id]}」的专属入口。第一版先搭建学习中心，具体课程和小游戏将在后续逐个加入。</p><p>以后把对应作品放入网站的 <b>apps</b> 文件夹，再配置入口，就可以从这里启动。</p>`)}));
+$('#installHelp').onclick=()=>showModal('添加到 iPad 主屏幕',`<ol><li>用 iPad 的 Safari 打开部署后的网站地址。</li><li>点击分享按钮（方框向上箭头）。</li><li>选择「添加到主屏幕」。</li><li>如果出现「作为网页 App 打开」，将它打开，再点「添加」。</li></ol><p>首次访问时请保持联网，等待页面加载完成。</p>`);
+$('#offlineHelp').onclick=()=>showModal('离线使用说明',`<ol><li>首次打开网站时保持联网，等待缓存安装完成。</li><li>先打开一次学习中心，确保首页显示正常。</li><li>之后可尝试开启飞行模式，再从主屏幕图标打开。</li></ol><p>新增游戏或更新网站后，需要联网重新打开一次，让新版本资源缓存到设备。</p>`);
+$('#reset').onclick=()=>{localStorage.removeItem('littleExplorerVisits');stats();toast('本机探索足迹已清空')};
+$('#closeModal').onclick=()=>$('#modal').classList.remove('show');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')};
+function net(){let on=navigator.onLine;$('#netStatus').textContent=on?'● 在线':'● 离线';$('#netStatus').style.color=on?'#4d9a72':'#d08b3c'}
+window.addEventListener('online',net);window.addEventListener('offline',net);net();stats();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').then(()=>console.log('离线缓存已启用')).catch(console.warn))}
+</script>
+</body>
+</html>
