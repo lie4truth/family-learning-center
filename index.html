@@ -23,7 +23,7 @@
     .hero-foot{display:flex;align-items:center;gap:8px;margin-top:19px;font-size:12px;color:#eef1ff;position:relative;z-index:1}.spark{background:#ffffff24;padding:7px 10px;border-radius:99px}
     .section-head{display:flex;align-items:end;justify-content:space-between;margin:27px 2px 13px}.section-head h3{margin:0;font-size:18px}.section-head span{font-size:12px;color:var(--muted)}
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-    .tile{background:var(--card);border:1px solid #edf0f7;border-radius:22px;padding:17px;text-align:left;min-height:154px;box-shadow:0 5px 18px #35466b08;position:relative;overflow:hidden}
+    .tile{background:var(--card);border:1px solid #edf0f7;border-radius:22px;padding:17px;text-align:left;min-height:154px;box-shadow:0 5px 18px #35466b08;position:relative;overflow:hidden;width:100%;font:inherit;color:inherit;cursor:pointer}
     .tile:active{transform:scale(.985)}.tile-top{display:flex;justify-content:space-between;align-items:start}.emoji{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:26px}
     .tag{font-size:10px;padding:5px 8px;border-radius:99px;background:#f2f4f9;color:#7a8499}.tile h4{font-size:17px;margin:13px 0 5px}.tile p{font-size:12px;color:var(--muted);margin:0;line-height:1.55}.arrow{position:absolute;right:17px;bottom:17px;color:#aab3c4;font-size:19px}
     .blue{background:#eaf1ff}.orange{background:#fff1e2}.green{background:#e8f7ee}.purple{background:#f1ebff}.pink{background:#ffedf2}.yellow{background:#fff7db}
@@ -71,7 +71,8 @@ const $=s=>document.querySelector(s);
 const toast=(s)=>{const t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)};
 function showModal(title,html){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=html;$('#modal').classList.add('show')}
 function stats(){let n=Number(localStorage.getItem('littleExplorerVisits')||0);$('#count').textContent=`已探索 ${n} 次`;$(`#bar`).style.width=Math.min(100,n*5)+'%'}
-document.querySelectorAll('[data-app]').forEach(b=>b.addEventListener('click',()=>{let id=b.dataset.app;let names={chinese:'汉字与国学',english:'英语启蒙',science:'科学实验室',archaeology:'考古探险',math:'数学乐园',art:'创意工坊',library:'我的探索收藏'};let n=Number(localStorage.getItem('littleExplorerVisits')||0)+1;localStorage.setItem('littleExplorerVisits',n);stats();showModal(names[id],`<p>这里是「${names[id]}」的专属入口。第一版先搭建学习中心，具体课程和小游戏将在后续逐个加入。</p><p>以后把对应作品放入网站的 <b>apps</b> 文件夹，再配置入口，就可以从这里启动。</p>`)}));
+const appRoutes={chinese:'./apps/qianziwen/index.html',english:'./apps/english/index.html',archaeology:'./apps/archaeology/index.html'};
+document.querySelectorAll('[data-app]').forEach(b=>b.addEventListener('click',()=>{let id=b.dataset.app;let names={chinese:'汉字与国学',english:'英语启蒙',science:'科学实验室',archaeology:'考古探险',math:'数学乐园',art:'创意工坊',library:'我的探索收藏'};let n=Number(localStorage.getItem('littleExplorerVisits')||0)+1;localStorage.setItem('littleExplorerVisits',n);stats();if(appRoutes[id]){location.href=appRoutes[id];return;}showModal(names[id],`<p>这里是「${names[id]}」的专属入口。具体课程和小游戏将在后续逐个加入。</p><p>以后把对应作品放入网站的 <b>apps</b> 文件夹，再配置入口，就可以从这里启动。</p>`)}));
 $('#installHelp').onclick=()=>showModal('添加到 iPad 主屏幕',`<ol><li>用 iPad 的 Safari 打开部署后的网站地址。</li><li>点击分享按钮（方框向上箭头）。</li><li>选择「添加到主屏幕」。</li><li>如果出现「作为网页 App 打开」，将它打开，再点「添加」。</li></ol><p>首次访问时请保持联网，等待页面加载完成。</p>`);
 $('#offlineHelp').onclick=()=>showModal('离线使用说明',`<ol><li>首次打开网站时保持联网，等待缓存安装完成。</li><li>先打开一次学习中心，确保首页显示正常。</li><li>之后可尝试开启飞行模式，再从主屏幕图标打开。</li></ol><p>新增游戏或更新网站后，需要联网重新打开一次，让新版本资源缓存到设备。</p>`);
 $('#reset').onclick=()=>{localStorage.removeItem('littleExplorerVisits');stats();toast('本机探索足迹已清空')};
