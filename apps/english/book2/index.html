@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Explorer English 2 · 英语启蒙进阶乐园 (50个全新词)</title>
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-warm: #FEF7E8;
+      --card-bg: #FFFFFF;
+      --primary: #FF7B39;
+      --primary-dark: #E86220;
+      --secondary: #2EC4B6;
+      --secondary-dark: #1FA396;
+      --accent-yellow: #FFD166;
+      --accent-purple: #8B5CF6;
+      --accent-blue: #3B82F6;
+      --accent-green: #10B981;
+      --accent-pink: #EC4899;
+      --text-main: #2D3142;
+      --text-sub: #64748B;
+      --border-soft: #F1E8D8;
+      --shadow-sm: 0 4px 12px rgba(45, 49, 66, 0.06);
+      --shadow-md: 0 10px 25px rgba(45, 49, 66, 0.10);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --font-kid: "Nunito", "Comic Sans MS", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-kid);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(#FFE5B4 1.5px, transparent 1.5px),
+        radial-gradient(#D8F3DC 1.5px, #FFFDF7 1.5px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    /* Header & Status Bar */
+    .app-header {
+      background: linear-gradient(135deg, #FF9A5A 0%, #FF6B6B 100%);
+      color: #fff;
+      padding: 16px 20px 20px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 8px 24px rgba(255, 107, 107, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .crumb {
+      display: flex;
+      max-width: 1120px;
+      margin: 0 auto 10px;
+      color: #FFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      opacity: 0.92;
+      width: 100%;
+    }
+
+    .crumb:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      background: #FFF;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+
+    .brand-title h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-title p {
+      font-size: 0.82rem;
+      opacity: 0.95;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-badge {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill-badge:hover {
+      background: rgba(255, 255, 255, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .star-counter {
+      background: #FFF;
+      color: #D97706;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .voice-banner {
+      max-width: 1120px;
+      margin: 10px auto 0;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .voice-status-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10B981;
+      margin-right: 6px;
+    }
+
+    /* Navigation Tabs */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 0;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .nav-tab {
+      background: #FFF;
+      border: 2px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+      font-family: inherit;
+    }
+
+    .nav-tab:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFF;
+      box-shadow: 0 8px 18px rgba(255, 123, 57, 0.3);
+    }
+
+    .nav-tab .tab-icon {
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .nav-tab .tab-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .nav-tab .tab-sub {
+      font-size: 0.72rem;
+      opacity: 0.85;
+      display: block;
+    }
+
+    /* Section Panels */
+    .panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Category Pills & Filter Bars */
+    .filter-card {
+      background: #FFF;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      border: 2px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .filter-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .filter-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-right: 4px;
+    }
+
+    .chip {
+      border: 2px solid var(--border-soft);
+      background: var(--bg-warm);
+      color: var(--text-main);
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: inherit;
+    }
+
+    .chip:hover {
+      border-color: var(--secondary);
+    }
+
+    .chip.active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #FFF;
+      box-shadow: 0 4px 10px rgba(46, 196, 182, 0.28);
+    }
+
+    .chip.tag-chip.active {
+      background: var(--accent-purple);
+      border-color: var(--accent-purple);
+      color: #FFF;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-soft);
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Daily Mission Progress */
+    .mission-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .progress-wrap {
+      background: #F1F5F9;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #2EC4B6, #10B981);
+      width: 0%;
+      transition: width 0.35s ease;
+      border-radius: 999px;
+    }
+
+    /* Word Card Grid */
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 18px;
+    }
+
+    .word-card {
+      background: #FFF;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .word-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .word-card.mastered {
+      border-color: #FBBF24;
+      box-shadow: 0 8px 20px rgba(251, 191, 36, 0.18);
+    }
+
+    .card-top-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .pedagogy-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .badge-daily { color: #059669; border: 1px solid #A7F3D0; }
+    .badge-phonics { color: #7C3AED; border: 1px solid #DDD6FE; }
+    .badge-story { color: #2563EB; border: 1px solid #BFDBFE; }
+
+    .star-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Illustration Area */
+    .illus-box {
+      height: 165px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      padding-top: 16px;
+      transition: filter 0.2s;
+    }
+    .illus-box:active {
+      transform: scale(0.98);
+    }
+    .illus-hint {
+      position: absolute;
+      bottom: 6px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text-sub);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Card Content */
+    .card-body {
+      padding: 14px 16px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .word-header-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 12px;
+      background: var(--bg-warm);
+      transition: background 0.15s;
+    }
+    .word-header-row:hover {
+      background: #FDECC8;
+    }
+
+    .en-word {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: 0.5px;
+    }
+
+    .ipa-tag {
+      font-family: "Lucida Sans Unicode", "Arial Unicode MS", "Segoe UI", sans-serif;
+      font-size: 0.92rem;
+      color: #0284C7;
+      font-weight: 700;
+      background: #E0F2FE;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .cn-meaning {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    /* Phonics Blending Bar */
+    .phonics-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #F5F3FF;
+      border: 1px dashed #C4B5FD;
+      border-radius: 12px;
+      padding: 6px 10px;
+      gap: 6px;
+    }
+
+    .phonics-tiles {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .phoneme-tile {
+      background: #FFF;
+      border: 1.5px solid #A78BFA;
+      color: #6D28D9;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 2px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .phoneme-tile:hover, .phoneme-tile.speaking {
+      background: #7C3AED;
+      color: #FFF;
+      transform: scale(1.08);
+    }
+
+    .blend-btn {
+      background: #7C3AED;
+      color: #FFF;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Two-Tier Sentence Box */
+    .sentence-box {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .sentence-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .tier-switch {
+      display: inline-flex;
+      background: #E2E8F0;
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .tier-btn {
+      border: none;
+      background: transparent;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      color: var(--text-sub);
+      font-family: inherit;
+    }
+
+    .tier-btn.active {
+      background: #FFF;
+      color: var(--primary-dark);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+
+    .sentence-en {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .sentence-en:hover {
+      color: var(--primary-dark);
+    }
+    .sentence-en .highlight-core {
+      color: var(--primary-dark);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    .sentence-cn {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    /* Speech Practice Actions */
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn-action {
+      border: none;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .btn-listen {
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+    .btn-listen:hover { background: #BAE6FD; }
+
+    .btn-speak {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+    .btn-speak:hover { background: #FDE68A; }
+    .btn-speak.recording {
+      background: #EF4444;
+      color: #FFF;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .speech-feedback {
+      font-size: 0.78rem;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #F1F5F9;
+      color: var(--text-main);
+      display: none;
+      line-height: 1.4;
+    }
+    .speech-feedback.show {
+      display: block;
+    }
+    .speech-feedback.success {
+      background: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+    }
+    .speech-feedback.retry {
+      background: #FEF9C3;
+      color: #854D0E;
+      border: 1px solid #FDE047;
+    }
+    .speech-feedback.manual {
+      background: #EFF6FF;
+      color: #1E40AF;
+      border: 1px solid #BFDBFE;
+    }
+
+    .manual-verify-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .btn-mini {
+      flex: 1;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-mini-ok { background: #10B981; color: #FFF; }
+    .btn-mini-retry { background: #E2E8F0; color: #334155; }
+
+    /* Quiz Section */
+    .quiz-box {
+      background: #FFF;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 2px solid var(--border-soft);
+      box-shadow: var(--shadow-md);
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .quiz-mode-switch {
+      display: inline-flex;
+      background: var(--bg-warm);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-soft);
+      margin-bottom: 18px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .quiz-opt {
+      background: var(--bg-cream);
+      border: 3px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 130px;
+    }
+    .quiz-opt:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .quiz-opt.correct {
+      background: #DCFCE7;
+      border-color: #10B981;
+    }
+    .quiz-opt.wrong {
+      background: #FEE2E2;
+      border-color: #EF4444;
+    }
+
+    /* Storybook Section */
+    .story-nav-card {
+      background: #FFF;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      border: 2px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .story-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0 6px;
+    }
+
+    .story-slider {
+      flex: 1;
+      -webkit-appearance: none;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FFD166, #FF7B39);
+      outline: none;
+      cursor: pointer;
+    }
+    .story-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFF;
+      border: 4px solid var(--primary);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+
+    .story-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      padding: 0 4px;
+    }
+    .story-ticks span {
+      cursor: pointer;
+    }
+    .story-ticks span.active {
+      color: var(--primary-dark);
+      font-weight: 900;
+    }
+
+    .story-shelf {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 10px 2px 4px;
+      margin-top: 8px;
+    }
+
+    .story-cover-btn {
+      flex: 0 0 auto;
+      min-width: 128px;
+      background: var(--bg-warm);
+      border: 2px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 8px 12px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s;
+    }
+    .story-cover-btn.active {
+      background: #FFF3E0;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(255, 123, 57, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .story-reader {
+      background: #FFF;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border: 2px solid var(--border-soft);
+      box-shadow: var(--shadow-md);
+    }
+
+    .story-line {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid #F1F5F9;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #FAFAF9;
+    }
+    .story-line:hover, .story-line.playing {
+      background: #FFFBEB;
+      border-color: #FBBF24;
+      transform: translateX(4px);
+    }
+
+    .story-line-illus {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      background: #FFF;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #E2E8F0;
+    }
+
+    .story-comp-box {
+      margin-top: 20px;
+      background: #F0FDF4;
+      border: 2px solid #86EFAC;
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+
+    .comp-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .comp-btn {
+      background: #FFF;
+      border: 2px solid #86EFAC;
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .comp-btn.correct {
+      background: #10B981;
+      color: #FFF;
+      border-color: #10B981;
+    }
+    .comp-btn.wrong {
+      background: #FEE2E2;
+      color: #B91C1C;
+      border-color: #EF4444;
+    }
+
+    @media (max-width: 640px) {
+      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+      .quiz-options { grid-template-columns: 1fr; }
+      .story-line { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <a class="crumb" href="../index.html">← 返回英语启蒙</a>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">🦊</div>
+        <div class="brand-title">
+          <h1>Little Explorer English 2 · 英语启蒙进阶乐园</h1>
+          <p>6岁大班进阶 · 50个全新词 · 美式发音与自然拼读 · 纯离线单文件版</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button id="speedToggleBtn" class="pill-badge" onclick="toggleSpeechRate()">
+          🐇 语速：标准美音 (0.9x)
+        </button>
+        <div class="star-counter" title="跟读与闯关获得的星星">
+          ⭐ <span id="totalStars">0</span> 颗星星
+        </div>
+      </div>
+    </div>
+    <div class="voice-banner">
+      <div>
+        <span class="voice-status-dot" id="voiceDot"></span>
+        <span id="voiceStatusText">正在检测本地美式英语 (en-US) 语音库...</span>
+      </div>
+      <div style="color:#64748B; font-weight:700;">
+        💡 离线说明：本网页 100% 内嵌样式与矢量绘本插画，断网可完整运行；朗读调用系统本地英语语音包。
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 4 Main Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('daily', this)">
+        <span class="tab-icon">🎯</span>
+        <span class="tab-label">今日小任务</span>
+        <span class="tab-sub">每次6-8词 · 轻松不贪多</span>
+      </button>
+      <button class="nav-tab" onclick="switchTab('library', this)">
+        <span class="tab-icon">📚</span>
+        <span class="tab-label">50新词绘本库</span>
+        <span class="tab-sub">美式IPA · 拼读 · 双阶例句</span>
+      </button>
+      <button class="nav-tab" onclick="switchTab('quiz', this)">
+        <span class="tab-icon">🎮</span>
+        <span class="tab-label">趣味小闯关</span>
+        <span class="tab-sub">听音选图 · 看图识词</span>
+      </button>
+      <button class="nav-tab" onclick="switchTab('stories', this)">
+        <span class="tab-icon">📖</span>
+        <span class="tab-label">绘本小故事</span>
+        <span class="tab-sub">8篇闭环短句 · 阅读理解</span>
+      </button>
+    </nav>
+
+    <!-- PANEL 1: DAILY MISSION -->
+    <section id="panel-daily" class="panel active">
+      <div class="filter-card">
+        <div class="mission-header">
+          <div>
+            <h2 style="font-size:1.15rem; font-weight:900;">📅 选择今天要学的主题小包（建议每天 1 组）</h2>
+            <p style="font-size:0.83rem; color:var(--text-sub);">点单词听美音，点拼读块练字母组合，点插画听极简例句！</p>
+          </div>
+          <div style="text-align:right;">
+            <span style="font-weight:800; color:var(--secondary-dark);" id="dailyProgressText">本组已点亮 0 / 8 颗星</span>
+            <div class="progress-wrap" style="width:200px;">
+              <div class="progress-bar" id="dailyProgressBar"></div>
+            </div>
+          </div>
+        </div>
+        <div class="filter-row" id="dailyGroupChips"></div>
+      </div>
+      <div class="word-grid" id="dailyWordGrid"></div>
+    </section>
+
+    <!-- PANEL 2: FULL 50-WORD LIBRARY -->
+    <section id="panel-library" class="panel">
+      <div class="filter-card">
+        <div class="filter-row" id="libCategoryChips">
+          <span class="filter-label">主题分类：</span>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">教学属性：</span>
+          <button class="chip tag-chip active" data-tag="all" onclick="setLibTag('all', this)">全部 50 个新词</button>
+          <button class="chip tag-chip" data-tag="daily" onclick="setLibTag('daily', this)">🌟 高频生活词</button>
+          <button class="chip tag-chip" data-tag="phonics" onclick="setLibTag('phonics', this)">🔤 自然拼读词 (Phonics)</button>
+          <button class="chip tag-chip" data-tag="story" onclick="setLibTag('story', this)">📖 绘本核心词</button>
+          <input type="text" class="search-input" id="libSearchInput" placeholder="🔍 搜索英文或中文 (如 dog / 苹果)..." oninput="renderLibrary()" />
+        </div>
+      </div>
+      <div class="word-grid" id="libWordGrid"></div>
+    </section>
+
+    <!-- PANEL 3: QUIZ -->
+    <section id="panel-quiz" class="panel">
+      <div class="quiz-box">
+        <div class="quiz-mode-switch">
+          <button class="tier-btn active" id="qModeListen" onclick="setQuizMode('listen')">🔊 听音选图</button>
+          <button class="tier-btn" id="qModeLook" onclick="setQuizMode('look')">🖼️ 看图选词</button>
+        </div>
+        <div id="quizContent"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: STORYBOOKS -->
+    <section id="panel-stories" class="panel">
+      <div class="story-nav-card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <button class="chip" onclick="changeStory(-1)">⬅️ 上一本</button>
+          <div style="text-align:center;">
+            <strong style="font-size:1.05rem; color:var(--primary-dark);" id="storyIndicator">第 1 / 8 本绘本</strong>
+            <div style="font-size:0.78rem; color:var(--text-sub);">拖动滑块或点击下方封面快速切换</div>
+          </div>
+          <button class="chip" onclick="changeStory(1)">下一本 ➡️</button>
+        </div>
+
+        <div class="story-slider-row">
+          <span style="font-size:1.2rem;">📖</span>
+          <input type="range" min="0" max="7" value="0" class="story-slider" id="storySlider" oninput="selectStory(parseInt(this.value))" />
+          <span style="font-size:1.2rem;">🏁</span>
+        </div>
+        <div class="story-ticks" id="storyTicks"></div>
+        <div class="story-shelf" id="storyShelf"></div>
+      </div>
+
+      <div class="story-reader" id="storyReader"></div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. 50 NEW CORE WORDS — SET 2 (GENERAL AMERICAN en-US IPA, ZERO DUPLICATES)
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 'animals', name: '动物 Animals', icon: '🐰' },
+      { id: 'people',  name: '家人与身边人 People', icon: '👵' },
+      { id: 'body',    name: '身体 Body',    icon: '🦵' },
+      { id: 'food',    name: '食物 Food',    icon: '🍚' },
+      { id: 'colors',  name: '颜色 Colors',  icon: '🎨' },
+      { id: 'numbers', name: '数字 Numbers', icon: '🔢' },
+      { id: 'actions', name: '动作 Actions', icon: '💃' },
+      { id: 'nature',  name: '自然 Nature',  icon: '🌤️' }
+    ];
+
+    // All 50 words are NEW: no overlap with the first Little Explorer English page.
+    // IPA follows General American (en-US): /hɔːrs/, /ˈtʃɑːkələt/, /ˈpɝːpəl/, /hɛr/ ...
+    const WORDS = [
+      // --- ANIMALS (8) ---
+      {
+        id: 'rabbit', word: 'rabbit', ipa: '/ˈræbɪt/', cn: '兔子', cat: 'animals', tag: 'story',
+        phonics: null, homophones: ['rabbit'],
+        s1: 'The rabbit can hop.', s1cn: '兔子会蹦跳。',
+        s2: 'The white rabbit has two long ears.', s2cn: '这只白兔有两只长耳朵。',
+        bg: '#FDF2F8', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><ellipse cx="60" cy="88" rx="30" ry="7" fill="#FBCFE8"/><ellipse cx="47" cy="30" rx="7" ry="19" fill="#E5E7EB" transform="rotate(-10 47 30)"/><ellipse cx="47" cy="32" rx="3.5" ry="13" fill="#F9A8D4" transform="rotate(-10 47 32)"/><ellipse cx="73" cy="30" rx="7" ry="19" fill="#E5E7EB" transform="rotate(10 73 30)"/><ellipse cx="73" cy="32" rx="3.5" ry="13" fill="#F9A8D4" transform="rotate(10 73 32)"/><circle cx="60" cy="60" r="20" fill="#F3F4F6"/><circle cx="53" cy="57" r="3" fill="#1E293B"/><circle cx="67" cy="57" r="3" fill="#1E293B"/><ellipse cx="60" cy="64" rx="4" ry="3" fill="#F472B6"/><path d="M56 68 Q60 71 64 68" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="46" cy="64" r="4" fill="#FBCFE8" opacity="0.8"/><circle cx="74" cy="64" r="4" fill="#FBCFE8" opacity="0.8"/><line x1="36" y1="62" x2="46" y2="63" stroke="#9CA3AF" stroke-width="1.5"/><line x1="36" y1="68" x2="46" y2="66" stroke="#9CA3AF" stroke-width="1.5"/><line x1="84" y1="62" x2="74" y2="63" stroke="#9CA3AF" stroke-width="1.5"/><line x1="84" y1="68" x2="74" y2="66" stroke="#9CA3AF" stroke-width="1.5"/></svg>`
+      },
+      {
+        id: 'duck', word: 'duck', ipa: '/dʌk/', cn: '鸭子', cat: 'animals', tag: 'phonics',
+        phonics: ['d', 'u', 'ck'], homophones: ['duck'],
+        s1: 'The duck can swim.', s1cn: '鸭子会游泳。',
+        s2: 'The yellow duck swims in the water.', s2cn: '黄色的小鸭在水里游。',
+        bg: '#FEF9C3', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><ellipse cx="56" cy="70" rx="28" ry="16" fill="#FACC15"/><circle cx="76" cy="42" r="15" fill="#FDE047"/><path d="M88 40 L104 44 L88 49 Z" fill="#F97316"/><circle cx="80" cy="38" r="2.8" fill="#1E293B"/><path d="M42 66 Q52 58 62 66 Q52 74 42 66 Z" fill="#EAB308"/><path d="M40 84 L36 90 M52 86 L52 92 M66 85 L70 91" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/><circle cx="68" cy="52" r="4" fill="#FDBA74" opacity="0.7"/></svg>`
+      },
+      {
+        id: 'pig', word: 'pig', ipa: '/pɪɡ/', cn: '小猪', cat: 'animals', tag: 'phonics',
+        phonics: ['p', 'i', 'g'], homophones: ['pig'],
+        s1: 'The pig is pink.', s1cn: '小猪是粉色的。',
+        s2: 'The pink pig can run fast.', s2cn: '粉色的小猪跑得很快。',
+        bg: '#FCE7F3', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><polygon points="38,40 44,22 56,36" fill="#F472B6"/><polygon points="82,40 76,22 64,36" fill="#F472B6"/><circle cx="60" cy="56" r="26" fill="#F9A8D4"/><circle cx="50" cy="49" r="3.2" fill="#1E293B"/><circle cx="70" cy="49" r="3.2" fill="#1E293B"/><ellipse cx="60" cy="64" rx="11" ry="8" fill="#FBCFE8" stroke="#F472B6" stroke-width="2"/><ellipse cx="56" cy="63" rx="2" ry="3" fill="#BE185D"/><ellipse cx="64" cy="63" rx="2" ry="3" fill="#BE185D"/><path d="M53 76 Q60 79 67 76" stroke="#BE185D" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="42" cy="60" r="4" fill="#F472B6" opacity="0.5"/><circle cx="78" cy="60" r="4" fill="#F472B6" opacity="0.5"/></svg>`
+      },
+      {
+        id: 'cow', word: 'cow', ipa: '/kaʊ/', cn: '奶牛', cat: 'animals', tag: 'phonics',
+        phonics: ['c', 'ow'], homophones: ['cow'],
+        s1: 'The cow is big.', s1cn: '奶牛很大。',
+        s2: 'The black and white cow eats grass.', s2cn: '黑白花奶牛在吃草。',
+        bg: '#E0F2FE', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><path d="M38 30 Q34 18 44 20 Q48 22 46 32" fill="#FDE68A" stroke="#D97706" stroke-width="2"/><path d="M82 30 Q86 18 76 20 Q72 22 74 32" fill="#FDE68A" stroke="#D97706" stroke-width="2"/><ellipse cx="32" cy="46" rx="10" ry="7" fill="#94A3B8" transform="rotate(-15 32 46)"/><ellipse cx="88" cy="46" rx="10" ry="7" fill="#94A3B8" transform="rotate(15 88 46)"/><ellipse cx="60" cy="52" rx="27" ry="23" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2.5"/><path d="M38 40 Q46 36 50 43 Q46 50 38 48 Z" fill="#334155"/><circle cx="50" cy="52" r="3" fill="#1E293B"/><circle cx="70" cy="52" r="3" fill="#1E293B"/><ellipse cx="60" cy="66" rx="15" ry="10" fill="#FBCFE8"/><ellipse cx="55" cy="66" rx="2.2" ry="3.2" fill="#BE185D"/><ellipse cx="65" cy="66" rx="2.2" ry="3.2" fill="#BE185D"/><path d="M55 74 Q60 77 65 74" stroke="#BE185D" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'horse', word: 'horse', ipa: '/hɔːrs/', cn: '马', cat: 'animals', tag: 'phonics',
+        phonics: ['h', 'or', 'se'], homophones: ['horse'],
+        s1: 'The horse can run.', s1cn: '马会跑。',
+        s2: 'The brown horse runs very fast.', s2cn: '棕色的马跑得很快。',
+        bg: '#FEF3C7', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><path d="M45 24 L40 12 L54 18 Z" fill="#92400E"/><path d="M75 24 L80 12 L66 18 Z" fill="#92400E"/><path d="M45 28 Q60 20 75 28 L78 58 Q70 78 60 80 Q50 78 42 58 Z" fill="#B45309"/><path d="M45 28 Q36 38 38 56 L44 58 L46 36 Q52 26 60 24 Q68 26 74 36 L76 58 L82 56 Q84 38 75 28 Q60 18 45 28 Z" fill="#78350F"/><ellipse cx="60" cy="62" rx="15" ry="12" fill="#FDBA74"/><circle cx="52" cy="48" r="3" fill="#1E293B"/><circle cx="68" cy="48" r="3" fill="#1E293B"/><ellipse cx="56" cy="60" rx="2" ry="2.8" fill="#78350F"/><ellipse cx="64" cy="60" rx="2" ry="2.8" fill="#78350F"/><path d="M55 69 Q60 72 65 69" stroke="#78350F" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'sheep', word: 'sheep', ipa: '/ʃiːp/', cn: '绵羊', cat: 'animals', tag: 'phonics',
+        phonics: ['sh', 'ee', 'p'], homophones: ['sheep'],
+        s1: 'The sheep is white.', s1cn: '绵羊是白色的。',
+        s2: 'The white sheep eats green grass.', s2cn: '白色的绵羊吃绿草。',
+        bg: '#DCFCE7', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><rect x="38" y="66" width="6" height="18" rx="3" fill="#94A3B8"/><rect x="52" y="68" width="6" height="16" rx="3" fill="#94A3B8"/><rect x="66" y="68" width="6" height="16" rx="3" fill="#94A3B8"/><rect x="78" y="66" width="6" height="18" rx="3" fill="#94A3B8"/><circle cx="40" cy="58" r="15" fill="#FFF" stroke="#E2E8F0" stroke-width="2"/><circle cx="60" cy="52" r="18" fill="#FFF" stroke="#E2E8F0" stroke-width="2"/><circle cx="80" cy="58" r="15" fill="#FFF" stroke="#E2E8F0" stroke-width="2"/><circle cx="50" cy="70" r="13" fill="#FFF" stroke="#E2E8F0" stroke-width="2"/><circle cx="70" cy="70" r="13" fill="#FFF" stroke="#E2E8F0" stroke-width="2"/><ellipse cx="60" cy="44" rx="14" ry="12" fill="#CBD5E1"/><ellipse cx="45" cy="39" rx="7" ry="4" fill="#CBD5E1" transform="rotate(-20 45 39)"/><ellipse cx="75" cy="39" rx="7" ry="4" fill="#CBD5E1" transform="rotate(20 75 39)"/><circle cx="55" cy="42" r="2.5" fill="#1E293B"/><circle cx="65" cy="42" r="2.5" fill="#1E293B"/><ellipse cx="60" cy="49" rx="3" ry="2.5" fill="#64748B"/><path d="M57 53 Q60 55 63 53" stroke="#475569" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'tiger', word: 'tiger', ipa: '/ˈtaɪɡɚ/', cn: '老虎', cat: 'animals', tag: 'story',
+        phonics: null, homophones: ['tiger'],
+        s1: 'The tiger is big.', s1cn: '老虎很大。',
+        s2: 'The tiger is big and strong.', s2cn: '老虎又大又强壮。',
+        bg: '#FFEDD5', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><circle cx="40" cy="32" r="10" fill="#FB923C"/><circle cx="40" cy="32" r="5" fill="#FDE68A"/><circle cx="80" cy="32" r="10" fill="#FB923C"/><circle cx="80" cy="32" r="5" fill="#FDE68A"/><circle cx="60" cy="54" r="25" fill="#FB923C"/><path d="M60 30 L60 42 M48 33 L52 43 M72 33 L68 43 M40 52 L48 54 M40 62 L48 61 M80 52 L72 54 M80 62 L72 61" stroke="#7C2D12" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="51" r="3.2" fill="#1E293B"/><circle cx="68" cy="51" r="3.2" fill="#1E293B"/><ellipse cx="60" cy="63" rx="13" ry="9" fill="#FFF7ED"/><path d="M56 60 L64 60 L60 64 Z" fill="#7C2D12"/><path d="M56 68 Q60 71 64 68" stroke="#7C2D12" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'bear', word: 'bear', ipa: '/bɛr/', cn: '熊', cat: 'animals', tag: 'story',
+        phonics: null, homophones: ['bear', 'bare'],
+        s1: 'The bear is brown.', s1cn: '熊是棕色的。',
+        s2: 'The brown bear sleeps in winter.', s2cn: '棕熊在冬天睡觉。',
+        bg: '#FDE68A', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><circle cx="39" cy="31" r="11" fill="#92400E"/><circle cx="39" cy="31" r="5.5" fill="#D97706"/><circle cx="81" cy="31" r="11" fill="#92400E"/><circle cx="81" cy="31" r="5.5" fill="#D97706"/><circle cx="60" cy="55" r="26" fill="#B45309"/><circle cx="51" cy="50" r="3.2" fill="#1E293B"/><circle cx="69" cy="50" r="3.2" fill="#1E293B"/><ellipse cx="60" cy="64" rx="13" ry="10" fill="#FDE68A"/><ellipse cx="60" cy="60" rx="4.5" ry="3.2" fill="#1E293B"/><path d="M60 63 L60 67 M56 69 Q60 72 64 69" stroke="#78350F" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
+      },
+
+      // --- PEOPLE (6) ---
+      {
+        id: 'grandma', word: 'grandma', ipa: '/ˈɡrænmɑː/', cn: '奶奶 / 外婆', cat: 'people', tag: 'daily',
+        phonics: null, homophones: ['grandma', 'grand ma', 'grandmom'],
+        s1: 'This is my grandma.', s1cn: '这是我的奶奶。',
+        s2: 'My grandma likes to walk in the park.', s2cn: '我奶奶喜欢在公园散步。',
+        bg: '#FCE7F3', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><path d="M34 56 Q34 26 60 26 Q86 26 86 56 Q86 64 80 68 L40 68 Q34 64 34 56 Z" fill="#D1D5DB"/><circle cx="60" cy="20" r="9" fill="#D1D5DB" stroke="#9CA3AF" stroke-width="2"/><circle cx="60" cy="56" r="18" fill="#FDE68A"/><circle cx="52" cy="53" r="7" fill="none" stroke="#475569" stroke-width="2"/><circle cx="68" cy="53" r="7" fill="none" stroke="#475569" stroke-width="2"/><line x1="59" y1="53" x2="61" y2="53" stroke="#475569" stroke-width="2"/><circle cx="52" cy="53" r="2" fill="#1E293B"/><circle cx="68" cy="53" r="2" fill="#1E293B"/><path d="M53 65 Q60 71 67 65" stroke="#B45309" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M34 92 Q38 72 60 72 Q82 72 86 92 Z" fill="#A78BFA"/><path d="M52 72 Q60 80 68 72" fill="#EDE9FE"/></svg>`
+      },
+      {
+        id: 'grandpa', word: 'grandpa', ipa: '/ˈɡrænpɑː/', cn: '爷爷 / 外公', cat: 'people', tag: 'daily',
+        phonics: null, homophones: ['grandpa', 'grand pa', 'grandpop'],
+        s1: 'This is my grandpa.', s1cn: '这是我的爷爷。',
+        s2: 'My grandpa reads a book with me.', s2cn: '我爷爷和我一起看书。',
+        bg: '#DBEAFE', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><path d="M38 54 Q36 32 46 26 L74 26 Q84 32 82 54 Q78 44 70 42 L50 42 Q42 44 38 54 Z" fill="#CBD5E1"/><circle cx="60" cy="56" r="18" fill="#FDE68A"/><path d="M42 50 Q46 38 60 38 Q74 38 78 50" fill="none" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="54" r="7" fill="none" stroke="#475569" stroke-width="2"/><circle cx="68" cy="54" r="7" fill="none" stroke="#475569" stroke-width="2"/><line x1="59" y1="54" x2="61" y2="54" stroke="#475569" stroke-width="2"/><circle cx="52" cy="54" r="2" fill="#1E293B"/><circle cx="68" cy="54" r="2" fill="#1E293B"/><path d="M48 64 Q52 60 56 64 Q60 60 64 64 Q68 60 72 64 Q66 71 60 71 Q54 71 48 64 Z" fill="#E5E7EB"/><path d="M34 92 Q38 74 60 74 Q82 74 86 92 Z" fill="#3B82F6"/><path d="M52 74 Q60 81 68 74" fill="#DBEAFE"/></svg>`
+      },
+      {
+        id: 'brother', word: 'brother', ipa: '/ˈbrʌðɚ/', cn: '哥哥 / 弟弟', cat: 'people', tag: 'story',
+        phonics: null, homophones: ['brother'],
+        s1: 'He is my brother.', s1cn: '他是我的哥哥。',
+        s2: 'My brother and I play ball together.', s2cn: '我和哥哥一起玩球。',
+        bg: '#E0F2FE', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><path d="M36 46 Q36 24 60 24 Q84 24 84 46 L84 50 L36 50 Z" fill="#3B82F6"/><rect x="32" y="44" width="56" height="7" rx="3.5" fill="#1D4ED8"/><circle cx="60" cy="58" r="19" fill="#FDE68A"/><circle cx="53" cy="56" r="2.8" fill="#1E293B"/><circle cx="67" cy="56" r="2.8" fill="#1E293B"/><path d="M54 64 Q60 69 66 64" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="45" cy="62" r="3.5" fill="#FDBA74" opacity="0.7"/><circle cx="75" cy="62" r="3.5" fill="#FDBA74" opacity="0.7"/><path d="M36 92 Q40 74 60 74 Q80 74 84 92 Z" fill="#F97316"/></svg>`
+      },
+      {
+        id: 'sister', word: 'sister', ipa: '/ˈsɪstɚ/', cn: '姐姐 / 妹妹', cat: 'people', tag: 'story',
+        phonics: null, homophones: ['sister'],
+        s1: 'She is my sister.', s1cn: '她是我的姐姐。',
+        s2: 'My little sister likes to sing.', s2cn: '我的妹妹喜欢唱歌。',
+        bg: '#FCE7F3', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><circle cx="34" cy="54" r="10" fill="#78350F"/><circle cx="86" cy="54" r="10" fill="#78350F"/><path d="M38 44 Q38 26 60 26 Q82 26 82 44 Q82 52 78 56 L42 56 Q38 52 38 44 Z" fill="#78350F"/><circle cx="60" cy="57" r="17" fill="#FDE68A"/><circle cx="53" cy="55" r="2.7" fill="#1E293B"/><circle cx="67" cy="55" r="2.7" fill="#1E293B"/><path d="M54 63 Q60 68 66 63" stroke="#B91C1C" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="45" cy="61" r="3.2" fill="#F9A8D4" opacity="0.8"/><circle cx="75" cy="61" r="3.2" fill="#F9A8D4" opacity="0.8"/><circle cx="34" cy="54" r="4" fill="#F472B6"/><circle cx="86" cy="54" r="4" fill="#F472B6"/><path d="M36 92 Q40 76 60 76 Q80 76 84 92 Z" fill="#EC4899"/></svg>`
+      },
+      {
+        id: 'teacher', word: 'teacher', ipa: '/ˈtiːtʃɚ/', cn: '老师', cat: 'people', tag: 'daily',
+        phonics: null, homophones: ['teacher'],
+        s1: 'She is my teacher.', s1cn: '她是我的老师。',
+        s2: 'My teacher reads a story to us.', s2cn: '老师给我们读故事。',
+        bg: '#DCFCE7', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><path d="M38 44 Q38 24 60 24 Q82 24 82 44 Q82 50 78 54 L42 54 Q38 50 38 44 Z" fill="#1E293B"/><circle cx="60" cy="56" r="18" fill="#FDE68A"/><circle cx="52" cy="54" r="2.6" fill="#1E293B"/><circle cx="68" cy="54" r="2.6" fill="#1E293B"/><path d="M54 63 Q60 68 66 63" stroke="#1E293B" stroke-width="2.2" fill="none"/><path d="M34 92 Q38 74 60 74 Q82 74 86 92 Z" fill="#8B5CF6"/><path d="M46 78 L60 72 L74 78 L74 88 L60 82 L46 88 Z" fill="#FFF" stroke="#CBD5E1" stroke-width="1.5"/><line x1="60" y1="72" x2="60" y2="82" stroke="#CBD5E1" stroke-width="1.5"/></svg>`
+      },
+      {
+        id: 'doctor', word: 'doctor', ipa: '/ˈdɑːktɚ/', cn: '医生', cat: 'people', tag: 'story',
+        phonics: null, homophones: ['doctor'],
+        s1: 'He is a doctor.', s1cn: '他是一名医生。',
+        s2: 'The doctor helps boys and girls.', s2cn: '医生帮助男孩和女孩。',
+        bg: '#E0F2FE', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><path d="M36 46 Q36 24 60 24 Q84 24 84 46 Q84 52 80 56 L40 56 Q36 52 36 46 Z" fill="#78350F"/><circle cx="60" cy="58" r="18" fill="#FDE68A"/><circle cx="52" cy="56" r="2.6" fill="#1E293B"/><circle cx="68" cy="56" r="2.6" fill="#1E293B"/><path d="M54 65 Q60 70 66 65" stroke="#1E293B" stroke-width="2.2" fill="none"/><path d="M34 92 Q38 74 60 74 Q82 74 86 92 Z" fill="#FFF" stroke="#CBD5E1" stroke-width="2"/><path d="M50 74 L54 80 L60 76 L66 80 L70 74" fill="none" stroke="#CBD5E1" stroke-width="2"/><rect x="56" y="82" width="8" height="3" rx="1" fill="#EF4444"/><rect x="58.5" y="79.5" width="3" height="8" rx="1" fill="#EF4444"/><path d="M44 76 Q40 86 44 92 M76 76 Q80 86 76 92" stroke="#64748B" stroke-width="2" fill="none"/><circle cx="44" cy="92" r="3" fill="#64748B"/></svg>`
+      },
+
+      // --- BODY (6) ---
+      {
+        id: 'hair', word: 'hair', ipa: '/hɛr/', cn: '头发', cat: 'body', tag: 'phonics',
+        phonics: ['h', 'air'], homophones: ['hair', 'hare'],
+        s1: 'This is my hair.', s1cn: '这是我的头发。',
+        s2: 'My hair is black and short.', s2cn: '我的头发又黑又短。',
+        bg: '#FEF3C7', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><circle cx="60" cy="56" r="20" fill="#FDE68A"/><path d="M36 54 Q34 28 60 28 Q86 28 84 54 Q80 44 74 42 Q78 50 76 56 Q64 44 44 56 Q42 50 46 42 Q40 44 36 54 Z" fill="#3F3F46"/><circle cx="53" cy="58" r="2.8" fill="#1E293B"/><circle cx="67" cy="58" r="2.8" fill="#1E293B"/><path d="M54 66 Q60 71 66 66" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M38 44 Q34 38 38 32 M82 44 Q86 38 82 32" stroke="#3F3F46" stroke-width="3" stroke-linecap="round" fill="none"/></svg>`
+      },
+      {
+        id: 'arm', word: 'arm', ipa: '/ɑːrm/', cn: '手臂', cat: 'body', tag: 'daily',
+        phonics: ['ar', 'm'], homophones: ['arm'],
+        s1: 'This is my arm.', s1cn: '这是我的手臂。',
+        s2: 'I can move my arms up and down.', s2cn: '我能把手臂上下摆动。',
+        bg: '#FDF2F8', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><path d="M40 84 L40 52 Q40 32 58 32 L66 32" stroke="#FBBF24" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="64" y="22" width="22" height="22" rx="8" fill="#FBBF24"/><rect x="65" y="13" width="4.5" height="13" rx="2.2" fill="#FBBF24"/><rect x="71" y="11" width="4.5" height="15" rx="2.2" fill="#FBBF24"/><rect x="77" y="13" width="4.5" height="13" rx="2.2" fill="#FBBF24"/><rect x="83" y="16" width="4.5" height="10" rx="2.2" fill="#FBBF24"/><rect x="58" y="31" width="12" height="4.5" rx="2.2" fill="#FBBF24"/><path d="M32 88 L48 88" stroke="#F472B6" stroke-width="6" stroke-linecap="round"/><path d="M38 58 Q48 52 56 54" stroke="#F59E0B" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'leg', word: 'leg', ipa: '/lɛɡ/', cn: '腿', cat: 'body', tag: 'phonics',
+        phonics: ['l', 'e', 'g'], homophones: ['leg'],
+        s1: 'This is my leg.', s1cn: '这是我的腿。',
+        s2: 'I can run fast with my strong legs.', s2cn: '我用有力的双腿跑得很快。',
+        bg: '#DBEAFE', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><rect x="46" y="30" width="28" height="20" rx="6" fill="#3B82F6"/><path d="M60 48 L60 70 L50 80" stroke="#FDBA74" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="46" cy="82" rx="13" ry="7" fill="#F97316"/><path d="M60 48 L60 68" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" opacity="0.6"/><line x1="30" y1="90" x2="90" y2="90" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/></svg>`
+      },
+      {
+        id: 'finger', word: 'finger', ipa: '/ˈfɪŋɡɚ/', cn: '手指', cat: 'body', tag: 'daily',
+        phonics: null, homophones: ['finger'],
+        s1: 'This is my finger.', s1cn: '这是我的手指。',
+        s2: 'I have ten fingers on two hands.', s2cn: '我两只手有十根手指。',
+        bg: '#FEF9C3', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><rect x="46" y="50" width="30" height="28" rx="11" fill="#FBBF24"/><rect x="55" y="20" width="9" height="38" rx="4.5" fill="#FBBF24"/><rect x="47" y="42" width="7" height="12" rx="3.5" fill="#FBBF24" transform="rotate(-15 47 42)"/><rect x="68" y="42" width="7" height="12" rx="3.5" fill="#FBBF24" transform="rotate(15 75 48)"/><path d="M50 56 Q56 52 62 56 M50 64 Q56 60 62 64" stroke="#D97706" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="60" cy="45" r="2" fill="#D97706"/></svg>`
+      },
+      {
+        id: 'toe', word: 'toe', ipa: '/toʊ/', cn: '脚趾', cat: 'body', tag: 'phonics',
+        phonics: ['t', 'oe'], homophones: ['toe', 'tow'],
+        s1: 'This is my toe.', s1cn: '这是我的脚趾。',
+        s2: 'I have ten little toes on my feet.', s2cn: '我双脚有十个小脚趾。',
+        bg: '#FFEDD5', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><path d="M30 58 Q30 46 44 46 L86 46 Q94 46 94 56 Q94 66 84 68 L44 74 Q30 72 30 58 Z" fill="#FDE68A" stroke="#D97706" stroke-width="2"/><circle cx="40" cy="52" r="5" fill="#F59E0B"/><circle cx="52" cy="49" r="5.5" fill="#F59E0B"/><circle cx="65" cy="48" r="6" fill="#F59E0B"/><circle cx="78" cy="49" r="5.5" fill="#F59E0B"/><circle cx="89" cy="53" r="4.5" fill="#F59E0B"/><path d="M34 62 Q50 58 74 60" stroke="#F59E0B" stroke-width="2" fill="none" opacity="0.6"/></svg>`
+      },
+      {
+        id: 'tooth', word: 'tooth', ipa: '/tuːθ/', cn: '牙齿', cat: 'body', tag: 'story',
+        phonics: ['t', 'oo', 'th'], homophones: ['tooth'],
+        s1: 'This is my tooth.', s1cn: '这是我的牙齿。',
+        s2: 'I brush my teeth every morning.', s2cn: '我每天早上刷牙。',
+        bg: '#E0F2FE', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><path d="M42 24 Q60 16 78 24 Q86 32 82 50 Q80 68 72 78 Q66 84 62 68 Q60 60 58 68 Q54 84 48 78 Q40 68 38 50 Q34 32 42 24 Z" fill="#FFF" stroke="#93C5FD" stroke-width="3"/><path d="M46 34 Q48 44 46 54" stroke="#DBEAFE" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M78 28 L82 24 M84 34 L89 32" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/><circle cx="88" cy="22" r="3" fill="#FDE68A"/></svg>`
+      },
+
+      // --- FOOD (8) ---
+      {
+        id: 'rice', word: 'rice', ipa: '/raɪs/', cn: '米饭', cat: 'food', tag: 'phonics',
+        phonics: ['r', 'i_e', 'ce'], homophones: ['rice'],
+        s1: 'I eat rice.', s1cn: '我吃米饭。',
+        s2: 'I eat warm rice with my family.', s2cn: '我和家人一起吃热米饭。',
+        bg: '#F1F5F9', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><path d="M28 54 Q60 62 92 54 Q88 84 60 86 Q32 84 28 54 Z" fill="#38BDF8"/><ellipse cx="60" cy="52" rx="31" ry="12" fill="#FFF" stroke="#E2E8F0" stroke-width="2"/><path d="M40 48 Q48 42 56 48 M52 44 Q60 38 68 44 M66 48 Q74 42 80 48" stroke="#CBD5E1" stroke-width="2" fill="none" stroke-linecap="round"/><line x1="64" y1="18" x2="82" y2="50" stroke="#B45309" stroke-width="3" stroke-linecap="round"/><line x1="72" y1="16" x2="88" y2="48" stroke="#92400E" stroke-width="3" stroke-linecap="round"/><path d="M28 54 Q60 62 92 54" stroke="#0EA5E9" stroke-width="2.5" fill="none"/></svg>`
+      },
+      {
+        id: 'noodles', word: 'noodles', ipa: '/ˈnuːdəlz/', cn: '面条', cat: 'food', tag: 'daily',
+        phonics: null, homophones: ['noodles', 'noodle'],
+        s1: 'I like noodles.', s1cn: '我喜欢面条。',
+        s2: 'My mom makes yummy noodles for me.', s2cn: '妈妈给我做好吃的面条。',
+        bg: '#FEF3C7', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><path d="M28 54 Q60 62 92 54 Q88 84 60 86 Q32 84 28 54 Z" fill="#F97316"/><path d="M36 48 Q44 36 52 46 Q60 54 68 44 Q76 36 84 46" stroke="#FDE68A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M40 52 Q50 42 58 50 Q66 56 76 48" stroke="#FEF3C7" stroke-width="4" fill="none" stroke-linecap="round"/><line x1="60" y1="20" x2="78" y2="48" stroke="#92400E" stroke-width="3" stroke-linecap="round"/><line x1="68" y1="18" x2="84" y2="46" stroke="#78350F" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="44" r="4" fill="#22C55E"/><path d="M28 54 Q60 62 92 54" stroke="#EA580C" stroke-width="2.5" fill="none"/></svg>`
+      },
+      {
+        id: 'soup', word: 'soup', ipa: '/suːp/', cn: '汤', cat: 'food', tag: 'phonics',
+        phonics: ['s', 'ou', 'p'], homophones: ['soup'],
+        s1: 'The soup is hot.', s1cn: '汤是热的。',
+        s2: 'I eat hot soup with a spoon.', s2cn: '我用勺子喝热汤。',
+        bg: '#FFEDD5', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><path d="M30 54 Q60 62 90 54 Q86 82 60 84 Q34 82 30 54 Z" fill="#FB923C"/><ellipse cx="60" cy="52" rx="30" ry="10" fill="#FED7AA"/><circle cx="50" cy="50" r="3" fill="#22C55E"/><circle cx="66" cy="52" r="3" fill="#22C55E"/><circle cx="58" cy="48" r="2.5" fill="#F97316"/><path d="M44 30 Q40 24 44 18 M56 28 Q52 22 56 16 M68 30 Q64 24 68 18" stroke="#CBD5E1" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="92" cy="44" rx="6" ry="9" fill="#94A3B8"/><line x1="88" y1="50" x2="84" y2="76" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/><path d="M30 54 Q60 62 90 54" stroke="#EA580C" stroke-width="2.5" fill="none"/></svg>`
+      },
+      {
+        id: 'juice', word: 'juice', ipa: '/dʒuːs/', cn: '果汁', cat: 'food', tag: 'phonics',
+        phonics: ['j', 'ui', 'ce'], homophones: ['juice'],
+        s1: 'I drink juice.', s1cn: '我喝果汁。',
+        s2: 'The apple juice is sweet and cold.', s2cn: '苹果汁又甜又凉。',
+        bg: '#FEF9C3', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><rect x="44" y="30" width="34" height="52" rx="7" fill="#FFF" stroke="#CBD5E1" stroke-width="3"/><rect x="48" y="46" width="26" height="32" rx="4" fill="#FB923C"/><path d="M48 46 Q61 40 74 46 L74 52 L48 52 Z" fill="#FDBA74"/><line x1="70" y1="30" x2="84" y2="12" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/><line x1="76" y1="32" x2="90" y2="14" stroke="#F87171" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="58" r="2" fill="#FFF" opacity="0.7"/><circle cx="66" cy="66" r="1.6" fill="#FFF" opacity="0.7"/></svg>`
+      },
+      {
+        id: 'candy', word: 'candy', ipa: '/ˈkændi/', cn: '糖果', cat: 'food', tag: 'daily',
+        phonics: null, homophones: ['candy'],
+        s1: 'I like candy.', s1cn: '我喜欢糖果。',
+        s2: 'One little candy is very sweet.', s2cn: '一颗小糖果非常甜。',
+        bg: '#FCE7F3', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><polygon points="20,38 38,46 38,60 20,68 26,53" fill="#EC4899"/><polygon points="100,38 82,46 82,60 100,68 94,53" fill="#EC4899"/><ellipse cx="60" cy="53" rx="23" ry="16" fill="#F472B6"/><path d="M48 41 Q56 53 48 65 M60 37 Q68 53 60 69 M72 41 Q64 53 72 65" stroke="#FDF2F8" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="46" cy="38" r="2" fill="#FDE68A"/><circle cx="78" cy="66" r="2" fill="#FDE68A"/></svg>`
+      },
+      {
+        id: 'cookie', word: 'cookie', ipa: '/ˈkʊki/', cn: '饼干', cat: 'food', tag: 'story',
+        phonics: null, homophones: ['cookie'],
+        s1: 'I eat a cookie.', s1cn: '我吃一块饼干。',
+        s2: 'The cookie has chocolate chips.', s2cn: '饼干里有巧克力豆。',
+        bg: '#FEF3C7', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><circle cx="60" cy="52" r="27" fill="#D97706"/><circle cx="60" cy="52" r="27" fill="none" stroke="#B45309" stroke-width="2"/><circle cx="50" cy="43" r="4" fill="#78350F"/><circle cx="68" cy="47" r="4.5" fill="#78350F"/><circle cx="56" cy="61" r="4" fill="#78350F"/><circle cx="73" cy="62" r="3.5" fill="#78350F"/><circle cx="43" cy="56" r="3" fill="#78350F"/><circle cx="38" cy="45" r="3" fill="#FDE68A" opacity="0.8"/><circle cx="62" cy="34" r="2.5" fill="#FDE68A" opacity="0.8"/></svg>`
+      },
+      {
+        id: 'hamburger', word: 'hamburger', ipa: '/ˈhæmbɝːɡɚ/', cn: '汉堡包', cat: 'food', tag: 'daily',
+        phonics: null, homophones: ['hamburger', 'burger'],
+        s1: 'I see a hamburger.', s1cn: '我看见一个汉堡包。',
+        s2: 'My dad makes a big hamburger for me.', s2cn: '爸爸给我做一个大汉堡。',
+        bg: '#FFEDD5', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><path d="M28 44 Q60 16 92 44 Z" fill="#F59E0B"/><circle cx="48" cy="34" r="2" fill="#FEF3C7"/><circle cx="60" cy="29" r="2" fill="#FEF3C7"/><circle cx="72" cy="34" r="2" fill="#FEF3C7"/><path d="M26 44 Q34 50 42 44 Q50 50 58 44 Q66 50 74 44 Q82 50 90 44 L90 48 L26 48 Z" fill="#22C55E"/><polygon points="30,50 90,50 86,58 34,58" fill="#FDE047"/><rect x="28" y="56" width="64" height="12" rx="6" fill="#78350F"/><path d="M28 70 Q60 82 92 70 L92 74 Q88 82 60 82 Q32 82 28 74 Z" fill="#F59E0B"/></svg>`
+      },
+      {
+        id: 'chocolate', word: 'chocolate', ipa: '/ˈtʃɑːkələt/', cn: '巧克力', cat: 'food', tag: 'story',
+        phonics: null, homophones: ['chocolate'],
+        s1: 'I like chocolate.', s1cn: '我喜欢巧克力。',
+        s2: 'The brown chocolate is sweet and yummy.', s2cn: '棕色的巧克力又甜又好吃。',
+        bg: '#FEF3C7', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><rect x="34" y="24" width="52" height="56" rx="6" fill="#78350F"/><rect x="39" y="29" width="20" height="20" rx="3" fill="#92400E"/><rect x="61" y="29" width="20" height="20" rx="3" fill="#92400E"/><rect x="39" y="51" width="20" height="20" rx="3" fill="#92400E"/><rect x="61" y="51" width="20" height="20" rx="3" fill="#92400E"/><rect x="88" y="52" width="16" height="20" rx="4" fill="#92400E" transform="rotate(12 96 62)"/><path d="M40 30 L46 30" stroke="#B45309" stroke-width="2" stroke-linecap="round"/></svg>`
+      },
+
+      // --- COLORS (4) ---
+      {
+        id: 'pink', word: 'pink', ipa: '/pɪŋk/', cn: '粉色', cat: 'colors', tag: 'phonics',
+        phonics: ['p', 'i', 'nk'], homophones: ['pink'],
+        s1: 'It is pink.', s1cn: '它是粉色的。',
+        s2: 'The pig is pink and cute.', s2cn: '小猪是粉色的，很可爱。',
+        bg: '#FCE7F3', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><circle cx="60" cy="50" r="30" fill="#F472B6"/><circle cx="50" cy="40" r="7" fill="#FBCFE8" opacity="0.7"/></svg>`
+      },
+      {
+        id: 'purple', word: 'purple', ipa: '/ˈpɝːpəl/', cn: '紫色', cat: 'colors', tag: 'daily',
+        phonics: null, homophones: ['purple'],
+        s1: 'It is purple.', s1cn: '它是紫色的。',
+        s2: 'My sister has a purple bag.', s2cn: '我妹妹有一个紫色的包。',
+        bg: '#F3E8FF', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><circle cx="60" cy="50" r="30" fill="#8B5CF6"/><circle cx="50" cy="40" r="7" fill="#C4B5FD" opacity="0.7"/></svg>`
+      },
+      {
+        id: 'brown', word: 'brown', ipa: '/braʊn/', cn: '棕色', cat: 'colors', tag: 'phonics',
+        phonics: ['br', 'ow', 'n'], homophones: ['brown'],
+        s1: 'It is brown.', s1cn: '它是棕色的。',
+        s2: 'The bear is big and brown.', s2cn: '熊又大又是棕色的。',
+        bg: '#FEF3C7', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><circle cx="60" cy="50" r="30" fill="#92400E"/><circle cx="50" cy="40" r="7" fill="#B45309" opacity="0.7"/></svg>`
+      },
+      {
+        id: 'gray', word: 'gray', ipa: '/ɡreɪ/', cn: '灰色', cat: 'colors', tag: 'phonics',
+        phonics: ['gr', 'ay'], homophones: ['gray', 'grey'],
+        s1: 'It is gray.', s1cn: '它是灰色的。',
+        s2: 'The little mouse is gray.', s2cn: '小老鼠是灰色的。',
+        bg: '#F1F5F9', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><circle cx="60" cy="50" r="30" fill="#94A3B8"/><circle cx="50" cy="40" r="7" fill="#CBD5E1" opacity="0.7"/></svg>`
+      },
+
+      // --- NUMBERS (4) ---
+      {
+        id: 'six', word: 'six', ipa: '/sɪks/', cn: '六 (6)', cat: 'numbers', tag: 'phonics',
+        phonics: ['s', 'i', 'x'], homophones: ['six'],
+        s1: 'I see six ducks.', s1cn: '我看见六只鸭子。',
+        s2: 'Six little ducks swim in the water.', s2cn: '六只小鸭在水里游。',
+        bg: '#FEF3C7', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><rect x="30" y="18" width="60" height="64" rx="16" fill="#F59E0B"/><text x="60" y="66" font-size="44" font-weight="900" fill="#FFF" text-anchor="middle">6</text></svg>`
+      },
+      {
+        id: 'seven', word: 'seven', ipa: '/ˈsɛvən/', cn: '七 (7)', cat: 'numbers', tag: 'daily',
+        phonics: null, homophones: ['seven'],
+        s1: 'I see seven stars.', s1cn: '我看见七颗星星。',
+        s2: 'Seven stars shine at night.', s2cn: '七颗星星在夜里闪烁。',
+        bg: '#DBEAFE', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><rect x="30" y="18" width="60" height="64" rx="16" fill="#3B82F6"/><text x="60" y="66" font-size="44" font-weight="900" fill="#FFF" text-anchor="middle">7</text></svg>`
+      },
+      {
+        id: 'eight', word: 'eight', ipa: '/eɪt/', cn: '八 (8)', cat: 'numbers', tag: 'phonics',
+        phonics: ['eigh', 't'], homophones: ['eight', 'ate'],
+        s1: 'I have eight cookies.', s1cn: '我有八块饼干。',
+        s2: 'Eight cookies are in the box.', s2cn: '盒子里有八块饼干。',
+        bg: '#DCFCE7', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><rect x="30" y="18" width="60" height="64" rx="16" fill="#10B981"/><text x="60" y="66" font-size="44" font-weight="900" fill="#FFF" text-anchor="middle">8</text></svg>`
+      },
+      {
+        id: 'nine', word: 'nine', ipa: '/naɪn/', cn: '九 (9)', cat: 'numbers', tag: 'phonics',
+        phonics: ['n', 'i_e', 'n'], homophones: ['nine'],
+        s1: 'I see nine birds.', s1cn: '我看见九只小鸟。',
+        s2: 'Nine little birds sing in the tree.', s2cn: '九只小鸟在树上唱歌。',
+        bg: '#FCE7F3', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><rect x="30" y="18" width="60" height="64" rx="16" fill="#EC4899"/><text x="60" y="66" font-size="44" font-weight="900" fill="#FFF" text-anchor="middle">9</text></svg>`
+      },
+
+      // --- ACTIONS (8) ---
+      {
+        id: 'walk', word: 'walk', ipa: '/wɔːk/', cn: '走路', cat: 'actions', tag: 'daily',
+        phonics: null, homophones: ['walk'],
+        s1: 'I can walk.', s1cn: '我会走路。',
+        s2: 'I walk to school with my dad.', s2cn: '我和爸爸走路上学。',
+        bg: '#FEF3C7', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><circle cx="58" cy="24" r="9" fill="#F59E0B"/><path d="M58 34 L56 56 M56 42 L42 52 M56 42 L72 48 M56 56 L44 76 M56 56 L70 72" stroke="#D97706" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="26" y1="88" x2="94" y2="88" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="34" cy="88" r="3" fill="#CBD5E1"/><circle cx="86" cy="88" r="3" fill="#CBD5E1"/></svg>`
+      },
+      {
+        id: 'dance', word: 'dance', ipa: '/dæns/', cn: '跳舞', cat: 'actions', tag: 'story',
+        phonics: ['d', 'a', 'n', 'ce'], homophones: ['dance'],
+        s1: 'I can dance.', s1cn: '我会跳舞。',
+        s2: 'My sister and I dance to the music.', s2cn: '我和妹妹跟着音乐跳舞。',
+        bg: '#FCE7F3', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><text x="88" y="30" font-size="18" font-weight="900" fill="#8B5CF6">♪</text><text x="26" y="26" font-size="14" font-weight="900" fill="#EC4899">♫</text><circle cx="60" cy="26" r="9" fill="#F59E0B"/><path d="M60 36 L58 56 M58 42 L40 32 M58 42 L76 30 M58 56 L46 78 M58 56 L72 72" stroke="#EC4899" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 44 Q88 50 84 58" stroke="#C4B5FD" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'sing', word: 'sing', ipa: '/sɪŋ/', cn: '唱歌', cat: 'actions', tag: 'phonics',
+        phonics: ['s', 'i', 'ng'], homophones: ['sing'],
+        s1: 'I can sing.', s1cn: '我会唱歌。',
+        s2: 'We sing a happy song together.', s2cn: '我们一起唱一首快乐的歌。',
+        bg: '#F3E8FF', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><circle cx="56" cy="56" r="24" fill="#FDE68A"/><path d="M40 54 Q46 46 52 54 M60 54 Q66 46 72 54" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="56" cy="66" rx="7" ry="9" fill="#7C2D12"/><ellipse cx="56" cy="70" rx="4" ry="3" fill="#FB7185"/><text x="88" y="30" font-size="18" font-weight="900" fill="#8B5CF6">♪</text><text x="98" y="46" font-size="13" font-weight="900" fill="#EC4899">♫</text><circle cx="34" cy="64" r="4" fill="#F9A8D4" opacity="0.7"/></svg>`
+      },
+      {
+        id: 'draw', word: 'draw', ipa: '/drɔː/', cn: '画画', cat: 'actions', tag: 'story',
+        phonics: ['dr', 'aw'], homophones: ['draw', 'drawer'],
+        s1: 'I can draw.', s1cn: '我会画画。',
+        s2: 'I draw a sun and a rainbow.', s2cn: '我画一个太阳和一道彩虹。',
+        bg: '#FEF9C3', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><g transform="rotate(-35 60 46)"><rect x="28" y="38" width="52" height="16" rx="4" fill="#F59E0B"/><rect x="28" y="38" width="14" height="16" rx="4" fill="#F472B6"/><polygon points="80,38 94,46 80,54" fill="#FDE68A"/><polygon points="90,42 94,46 90,50" fill="#78350F"/></g><path d="M24 80 Q36 70 48 78 Q60 86 72 78 Q84 70 96 78" stroke="#3B82F6" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="30" cy="32" r="2.5" fill="#FBBF24"/><circle cx="88" cy="24" r="2" fill="#F472B6"/></svg>`
+      },
+      {
+        id: 'sit', word: 'sit', ipa: '/sɪt/', cn: '坐', cat: 'actions', tag: 'phonics',
+        phonics: ['s', 'i', 't'], homophones: ['sit'],
+        s1: 'Please sit down.', s1cn: '请坐下。',
+        s2: 'I sit on a little chair.', s2cn: '我坐在小椅子上。',
+        bg: '#E0F2FE', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><rect x="52" y="58" width="30" height="8" rx="4" fill="#3B82F6"/><rect x="74" y="34" width="8" height="26" rx="4" fill="#1D4ED8"/><line x1="56" y1="66" x2="56" y2="86" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round"/><line x1="78" y1="66" x2="78" y2="86" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="26" r="9" fill="#F59E0B"/><path d="M50 35 L50 58 M50 44 L36 52 M50 58 L32 62 L32 80" stroke="#D97706" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="22" y1="86" x2="90" y2="86" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/></svg>`
+      },
+      {
+        id: 'stand', word: 'stand', ipa: '/stænd/', cn: '站立', cat: 'actions', tag: 'phonics',
+        phonics: ['st', 'a', 'nd'], homophones: ['stand'],
+        s1: 'Please stand up.', s1cn: '请站起来。',
+        s2: 'I stand up and clap my hands.', s2cn: '我站起来拍拍手。',
+        bg: '#DCFCE7', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><circle cx="60" cy="24" r="9" fill="#F59E0B"/><path d="M60 34 L60 60 M60 42 L46 52 M60 42 L74 52 M60 60 L52 82 M60 60 L68 82" stroke="#059669" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="26" y1="88" x2="94" y2="88" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M38 88 L48 88 M72 88 L82 88" stroke="#10B981" stroke-width="4" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'clap', word: 'clap', ipa: '/klæp/', cn: '拍手', cat: 'actions', tag: 'phonics',
+        phonics: ['cl', 'a', 'p'], homophones: ['clap'],
+        s1: 'I can clap.', s1cn: '我会拍手。',
+        s2: 'We clap our hands and laugh.', s2cn: '我们拍手大笑。',
+        bg: '#FFEDD5', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><g transform="rotate(-18 42 60)"><rect x="26" y="48" width="24" height="28" rx="11" fill="#FBBF24"/><rect x="27" y="36" width="5" height="15" rx="2.5" fill="#FBBF24"/><rect x="33" y="33" width="5" height="18" rx="2.5" fill="#FBBF24"/><rect x="39" y="35" width="5" height="16" rx="2.5" fill="#FBBF24"/><rect x="45" y="39" width="5" height="12" rx="2.5" fill="#FBBF24"/><rect x="22" y="52" width="5" height="13" rx="2.5" fill="#FBBF24" transform="rotate(-25 22 52)"/></g><g transform="rotate(18 78 60)"><rect x="70" y="48" width="24" height="28" rx="11" fill="#F59E0B"/><rect x="88" y="36" width="5" height="15" rx="2.5" fill="#F59E0B"/><rect x="82" y="33" width="5" height="18" rx="2.5" fill="#F59E0B"/><rect x="76" y="35" width="5" height="16" rx="2.5" fill="#F59E0B"/><rect x="70" y="39" width="5" height="12" rx="2.5" fill="#F59E0B"/><rect x="93" y="52" width="5" height="13" rx="2.5" fill="#F59E0B" transform="rotate(25 93 52)"/></g><path d="M58 30 L60 24 L62 30 L68 32 L62 34 L60 40 L58 34 L52 32 Z" fill="#FBBF24"/><path d="M56 70 L58 66 L60 70 L64 72 L60 74 L58 78 L56 74 L52 72 Z" fill="#FDE68A"/></svg>`
+      },
+      {
+        id: 'laugh', word: 'laugh', ipa: '/læf/', cn: '大笑', cat: 'actions', tag: 'daily',
+        phonics: null, homophones: ['laugh'],
+        s1: 'I like to laugh.', s1cn: '我喜欢大笑。',
+        s2: 'The funny story makes me laugh.', s2cn: '这个有趣的故事让我大笑。',
+        bg: '#FEF9C3', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><circle cx="60" cy="54" r="27" fill="#FDE047"/><path d="M40 48 Q46 40 52 48 M68 48 Q74 40 80 48" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M44 60 Q60 78 76 60 Q60 66 44 60 Z" fill="#7C2D12"/><ellipse cx="60" cy="66" rx="8" ry="4" fill="#FB7185"/><circle cx="36" cy="58" r="4" fill="#FDBA74" opacity="0.7"/><circle cx="84" cy="58" r="4" fill="#FDBA74" opacity="0.7"/><text x="86" y="26" font-size="13" font-weight="900" fill="#F59E0B">HA!</text></svg>`
+      },
+
+      // --- NATURE (6) ---
+      {
+        id: 'sun', word: 'sun', ipa: '/sʌn/', cn: '太阳', cat: 'nature', tag: 'phonics',
+        phonics: ['s', 'u', 'n'], homophones: ['sun', 'son'],
+        s1: 'The sun is bright.', s1cn: '太阳很明亮。',
+        s2: 'The sun is yellow and warm.', s2cn: '太阳是黄色的，暖洋洋的。',
+        bg: '#FEF9C3', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><g stroke="#FBBF24" stroke-width="4" stroke-linecap="round"><line x1="60" y1="10" x2="60" y2="20"/><line x1="60" y1="80" x2="60" y2="90"/><line x1="16" y1="50" x2="26" y2="50"/><line x1="94" y1="50" x2="104" y2="50"/><line x1="29" y1="19" x2="36" y2="26"/><line x1="84" y1="74" x2="91" y2="81"/><line x1="91" y1="19" x2="84" y2="26"/><line x1="36" y1="74" x2="29" y2="81"/></g><circle cx="60" cy="50" r="26" fill="#FBBF24"/><circle cx="51" cy="46" r="3" fill="#92400E"/><circle cx="69" cy="46" r="3" fill="#92400E"/><path d="M52 56 Q60 63 68 56" stroke="#92400E" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'moon', word: 'moon', ipa: '/muːn/', cn: '月亮', cat: 'nature', tag: 'phonics',
+        phonics: ['m', 'oo', 'n'], homophones: ['moon'],
+        s1: 'The moon is up.', s1cn: '月亮升起来了。',
+        s2: 'The moon is round and bright at night.', s2cn: '夜晚的月亮又圆又亮。',
+        bg: '#E0E7FF', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><path d="M70 20 A30 30 0 1 0 70 80 A34 34 0 0 1 70 20 Z" fill="#FBBF24"/><path d="M43 44 Q46 47 49 44" stroke="#B45309" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M43 53 Q46 56 49 53" stroke="#B45309" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="88" cy="28" r="3" fill="#FDE68A"/><circle cx="94" cy="48" r="2" fill="#FDE68A"/><circle cx="84" cy="66" r="2.5" fill="#FDE68A"/><path d="M92 20 L94 16 L96 20 L100 22 L96 24 L94 28 L92 24 L88 22 Z" fill="#FDE68A"/></svg>`
+      },
+      {
+        id: 'star', word: 'star', ipa: '/stɑːr/', cn: '星星', cat: 'nature', tag: 'story',
+        phonics: ['st', 'ar'], homophones: ['star'],
+        s1: 'I see a star.', s1cn: '我看见一颗星星。',
+        s2: 'The little star shines in the sky.', s2cn: '小星星在天空中闪耀。',
+        bg: '#FEF9C3', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><polygon points="60,16 68,41 93,42 73,57 80,81 60,66 40,81 47,57 27,42 52,41" fill="#FACC15" stroke="#F59E0B" stroke-width="2.5" stroke-linejoin="round"/><circle cx="53" cy="50" r="2.5" fill="#92400E"/><circle cx="67" cy="50" r="2.5" fill="#92400E"/><path d="M54 58 Q60 62 66 58" stroke="#92400E" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="94" cy="22" r="2" fill="#FDE68A"/><circle cx="26" cy="70" r="2" fill="#FDE68A"/></svg>`
+      },
+      {
+        id: 'rain', word: 'rain', ipa: '/reɪn/', cn: '雨', cat: 'nature', tag: 'phonics',
+        phonics: ['r', 'ai', 'n'], homophones: ['rain', 'reign'],
+        s1: 'I like the rain.', s1cn: '我喜欢下雨。',
+        s2: 'The rain makes the flowers grow.', s2cn: '雨水让花儿生长。',
+        bg: '#E0F2FE', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><circle cx="44" cy="34" r="13" fill="#94A3B8"/><circle cx="62" cy="28" r="16" fill="#94A3B8"/><circle cx="80" cy="36" r="12" fill="#94A3B8"/><rect x="30" y="34" width="60" height="16" rx="8" fill="#94A3B8"/><path d="M40 60 C44 66 46 69 46 72 A6.5 6.5 0 0 1 33 72 C33 69 35 66 40 60 Z" fill="#38BDF8"/><path d="M60 64 C64 70 66 73 66 76 A6.5 6.5 0 0 1 53 76 C53 73 55 70 60 64 Z" fill="#38BDF8"/><path d="M80 60 C84 66 86 69 86 72 A6.5 6.5 0 0 1 73 72 C73 69 75 66 80 60 Z" fill="#38BDF8"/></svg>`
+      },
+      {
+        id: 'snow', word: 'snow', ipa: '/snoʊ/', cn: '雪', cat: 'nature', tag: 'story',
+        phonics: null, homophones: ['snow'],
+        s1: 'I like snow.', s1cn: '我喜欢雪。',
+        s2: 'The white snow is cold and soft.', s2cn: '白雪又冷又软。',
+        bg: '#F0F9FF', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><g stroke="#38BDF8" stroke-width="3" stroke-linecap="round"><line x1="60" y1="14" x2="60" y2="86"/><line x1="29" y1="32" x2="91" y2="68"/><line x1="91" y1="32" x2="29" y2="68"/><line x1="60" y1="28" x2="52" y2="20"/><line x1="60" y1="28" x2="68" y2="20"/><line x1="60" y1="72" x2="52" y2="80"/><line x1="60" y1="72" x2="68" y2="80"/><line x1="36" y1="42" x2="34" y2="31"/><line x1="36" y1="42" x2="25" y2="40"/><line x1="84" y1="58" x2="86" y2="69"/><line x1="84" y1="58" x2="95" y2="60"/><line x1="84" y1="42" x2="95" y2="40"/><line x1="84" y1="42" x2="86" y2="31"/><line x1="36" y1="58" x2="25" y2="60"/><line x1="36" y1="58" x2="34" y2="69"/></g><circle cx="60" cy="50" r="4" fill="#FFF"/><circle cx="20" cy="20" r="2" fill="#BAE6FD"/><circle cx="102" cy="76" r="2" fill="#BAE6FD"/><circle cx="98" cy="18" r="2.5" fill="#BAE6FD"/><circle cx="18" cy="80" r="2.5" fill="#BAE6FD"/></svg>`
+      },
+      {
+        id: 'wind', word: 'wind', ipa: '/wɪnd/', cn: '风', cat: 'nature', tag: 'phonics',
+        phonics: ['w', 'i', 'nd'], homophones: ['wind'],
+        s1: 'The wind is soft.', s1cn: '风很轻柔。',
+        s2: 'The wind blows my hair.', s2cn: '风吹动我的头发。',
+        bg: '#ECFDF5', svg: `<svg viewBox="0 0 120 100" width="110" height="92"><path d="M18 34 Q34 24 50 32 Q64 40 78 30 Q90 22 102 30" stroke="#2EC4B6" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M24 52 Q40 44 54 51 Q68 58 80 50 Q92 43 102 50" stroke="#5EEAD4" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M16 70 Q32 62 46 69 Q58 75 70 68 Q82 61 94 68" stroke="#2EC4B6" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="96" cy="22" rx="7" ry="3.5" fill="#86EFAC" transform="rotate(-25 96 22)"/><ellipse cx="26" cy="82" rx="6" ry="3" fill="#86EFAC" transform="rotate(20 26 82)"/></svg>`
+      }
+    ];
+
+    // =========================================================================
+    // 2. 8 PICTURE-BOOK STORIES (100% RECYCLED NEW VOCABULARY + COMPREHENSION)
+    // =========================================================================
+    const STORIES = [
+      {
+        id: 1, shortTitle: '1·农场', title: 'Story 1: On the Farm (农场的一天)',
+        lines: [
+          { wordId: 'duck', en: 'The yellow duck says quack.', cn: '黄色的小鸭嘎嘎叫。' },
+          { wordId: 'cow', en: 'The big cow eats green grass.', cn: '大奶牛吃绿草。' },
+          { wordId: 'pig', en: 'The pink pig is in the mud.', cn: '粉色小猪在泥里。' },
+          { wordId: 'horse', en: 'The brown horse runs fast.', cn: '棕色马跑得很快。' }
+        ],
+        question: '小阅读理解：谁在泥里？(Who is in the mud?)',
+        options: [
+          { text: '🐷 The pink pig (粉色小猪)', correct: true },
+          { text: '🐄 The big cow (大奶牛)', correct: false },
+          { text: '🐴 The brown horse (棕色马)', correct: false }
+        ]
+      },
+      {
+        id: 2, shortTitle: '2·家人', title: 'Story 2: My Family (我的家人)',
+        lines: [
+          { wordId: 'grandma', en: 'My grandma likes to walk.', cn: '我奶奶喜欢散步。' },
+          { wordId: 'grandpa', en: 'My grandpa likes to read.', cn: '我爷爷喜欢看书。' },
+          { wordId: 'brother', en: 'My brother likes to draw.', cn: '我哥哥喜欢画画。' },
+          { wordId: 'sister', en: 'My sister likes to sing.', cn: '我妹妹喜欢唱歌。' }
+        ],
+        question: '小阅读理解：谁喜欢唱歌？(Who likes to sing?)',
+        options: [
+          { text: '👧 My sister (我的妹妹)', correct: true },
+          { text: '👦 My brother (我的哥哥)', correct: false },
+          { text: '👵 My grandma (我的奶奶)', correct: false }
+        ]
+      },
+      {
+        id: 3, shortTitle: '3·身体', title: 'Story 3: My Body (我的身体)',
+        lines: [
+          { wordId: 'hair', en: 'I have short black hair.', cn: '我有短短的黑头发。' },
+          { wordId: 'arm', en: 'I have two strong arms.', cn: '我有两条有力的手臂。' },
+          { wordId: 'leg', en: 'I have two long legs.', cn: '我有两条长长的腿。' },
+          { wordId: 'tooth', en: 'I have ten white teeth.', cn: '我有十颗白白的牙齿。' }
+        ],
+        question: '小阅读理解：我有几颗牙齿？(How many teeth?)',
+        options: [
+          { text: '🦷 Ten teeth (十颗牙齿)', correct: true },
+          { text: '✋ Two arms (两条手臂)', correct: false },
+          { text: '🦵 Two legs (两条腿)', correct: false }
+        ]
+      },
+      {
+        id: 4, shortTitle: '4·午餐', title: 'Story 4: Yummy Lunch (美味的午餐)',
+        lines: [
+          { wordId: 'rice', en: 'I eat warm rice.', cn: '我吃热乎乎的米饭。' },
+          { wordId: 'noodles', en: 'My brother eats noodles.', cn: '我哥哥吃面条。' },
+          { wordId: 'soup', en: 'We eat hot soup.', cn: '我们喝热汤。' },
+          { wordId: 'juice', en: 'We drink sweet juice.', cn: '我们喝甜甜的果汁。' }
+        ],
+        question: '小阅读理解：午餐时我们喝什么？(What do we drink?)',
+        options: [
+          { text: '🧃 Sweet juice (甜甜的果汁)', correct: true },
+          { text: '🍚 Warm rice (热米饭)', correct: false },
+          { text: '🍜 Noodles (面条)', correct: false }
+        ]
+      },
+      {
+        id: 5, shortTitle: '5·颜色', title: 'Story 5: Color Fun (颜色真有趣)',
+        lines: [
+          { wordId: 'pink', en: 'I see a pink pig.', cn: '我看见一只粉色的小猪。' },
+          { wordId: 'purple', en: 'I see a purple bag.', cn: '我看见一个紫色的包。' },
+          { wordId: 'brown', en: 'I see a brown bear.', cn: '我看见一只棕色的熊。' },
+          { wordId: 'gray', en: 'I see a gray mouse.', cn: '我看见一只灰色的小老鼠。' }
+        ],
+        question: '小阅读理解：熊是什么颜色的？(What color is the bear?)',
+        options: [
+          { text: '🐻 Brown (棕色)', correct: true },
+          { text: '🐷 Pink (粉色)', correct: false },
+          { text: '🎒 Purple (紫色)', correct: false }
+        ]
+      },
+      {
+        id: 6, shortTitle: '6·数数', title: 'Story 6: Count with Me (和我一起数)',
+        lines: [
+          { wordId: 'six', en: 'I see six ducks.', cn: '我看见六只鸭子。' },
+          { wordId: 'seven', en: 'I see seven stars.', cn: '我看见七颗星星。' },
+          { wordId: 'eight', en: 'I see eight cookies.', cn: '我看见八块饼干。' },
+          { wordId: 'nine', en: 'I see nine birds.', cn: '我看见九只小鸟。' }
+        ],
+        question: '小阅读理解：有几颗星星？(How many stars?)',
+        options: [
+          { text: '⭐ Seven (七颗)', correct: true },
+          { text: '🦆 Six (六只)', correct: false },
+          { text: '🍪 Eight (八块)', correct: false }
+        ]
+      },
+      {
+        id: 7, shortTitle: '7·快乐一天', title: 'Story 7: My Happy Day (快乐的一天)',
+        lines: [
+          { wordId: 'walk', en: 'I walk to the park.', cn: '我走路去公园。' },
+          { wordId: 'sing', en: 'I sing a happy song.', cn: '我唱一首快乐的歌。' },
+          { wordId: 'draw', en: 'I draw a big sun.', cn: '我画一个大大的太阳。' },
+          { wordId: 'laugh', en: 'My friend and I laugh together.', cn: '我和好朋友一起大笑。' }
+        ],
+        question: '小阅读理解：我在公园里画了什么？(What do I draw?)',
+        options: [
+          { text: '☀️ A big sun (一个大太阳)', correct: true },
+          { text: '🎵 A song (一首歌)', correct: false },
+          { text: '🚶 A walk (一次散步)', correct: false }
+        ]
+      },
+      {
+        id: 8, shortTitle: '8·天空', title: 'Story 8: Look at the Sky (看看天空)',
+        lines: [
+          { wordId: 'sun', en: 'The sun is bright.', cn: '太阳很明亮。' },
+          { wordId: 'wind', en: 'The wind is soft.', cn: '风很轻柔。' },
+          { wordId: 'rain', en: 'The rain is cool.', cn: '雨很凉爽。' },
+          { wordId: 'star', en: 'The star is small and bright.', cn: '星星又小又亮。' }
+        ],
+        question: '小阅读理解：什么又小又亮？(What is small and bright?)',
+        options: [
+          { text: '⭐ The star (星星)', correct: true },
+          { text: '☀️ The sun (太阳)', correct: false },
+          { text: '🌧️ The rain (雨)', correct: false }
+        ]
+      }
+    ];
+
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT (LOCALSTORAGE OFFLINE PERSISTENCE)
+    // =========================================================================
+    let state = {
+      mastered: JSON.parse(localStorage.getItem('le2_mastered_v1') || '{}'),
+      speechRate: 0.9,
+      dailyCat: 'animals',
+      libCat: 'all',
+      libTag: 'all',
+      sentenceTier: {}, // wordId -> 1 or 2
+      quizMode: 'listen',
+      currentQuizWord: null,
+      currentStoryIdx: 0
+    };
+
+    function saveProgress() {
+      localStorage.setItem('le2_mastered_v1', JSON.stringify(state.mastered));
+      updateStarCounters();
+    }
+
+    function updateStarCounters() {
+      const total = Object.keys(state.mastered).length;
+      document.getElementById('totalStars').textContent = total;
+
+      const dailyWords = WORDS.filter(w => w.cat === state.dailyCat);
+      const doneCount = dailyWords.filter(w => state.mastered[w.id]).length;
+      document.getElementById('dailyProgressText').textContent = `本组已点亮 ${doneCount} / ${dailyWords.length} 颗星`;
+      document.getElementById('dailyProgressBar').style.width = `${Math.round((doneCount / dailyWords.length) * 100)}%`;
+    }
+
+    // =========================================================================
+    // 4. GENERAL AMERICAN (en-US) TEXT-TO-SPEECH ENGINE
+    // =========================================================================
+    let selectedUsVoice = null;
+
+    function initVoices() {
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('voiceDot').style.background = '#EF4444';
+        document.getElementById('voiceStatusText').textContent = '当前浏览器不支持本地语音合成，建议更换 Chrome / Edge / Safari 浏览器。';
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices();
+      // Prefer high-quality en-US voices
+      selectedUsVoice =
+        voices.find(v => v.lang === 'en-US' && (v.name.includes('Aria') || v.name.includes('Jenny') || v.name.includes('Samantha') || v.name.includes('Google US English'))) ||
+        voices.find(v => v.lang === 'en-US') ||
+        voices.find(v => v.lang.startsWith('en'));
+
+      if (selectedUsVoice) {
+        document.getElementById('voiceDot').style.background = '#10B981';
+        document.getElementById('voiceStatusText').textContent = `美式英语语音引擎已就绪：${selectedUsVoice.name} (${selectedUsVoice.lang})`;
+      } else {
+        document.getElementById('voiceDot').style.background = '#F59E0B';
+        document.getElementById('voiceStatusText').textContent = '已启用默认 en-US 美式发音（若无声音，请检查系统是否安装英语语音包）。';
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = initVoices;
+      setTimeout(initVoices, 200);
+    }
+
+    function speakText(text, rateOverride = null) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      if (selectedUsVoice) utter.voice = selectedUsVoice;
+      utter.rate = rateOverride !== null ? rateOverride : state.speechRate;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleSpeechRate() {
+      const btn = document.getElementById('speedToggleBtn');
+      if (state.speechRate === 0.9) {
+        state.speechRate = 0.65;
+        btn.textContent = '🐢 语速：慢速拼读 (0.65x)';
+      } else {
+        state.speechRate = 0.9;
+        btn.textContent = '🐇 语速：标准美音 (0.9x)';
+      }
+    }
+
+    // Phonics letter-group sound helper (maps grapheme chunks to speakable phonic cues)
+    const PHONIC_SOUNDS = {
+      'b': 'buh', 'c': 'kuh', 'd': 'duh', 'f': 'fff', 'g': 'guh', 'h': 'huh',
+      'j': 'juh', 'k': 'kuh', 'l': 'lll', 'm': 'mmm', 'n': 'nnn', 'p': 'puh',
+      'r': 'rrr', 's': 'sss', 't': 'tuh', 'v': 'vvv', 'w': 'wuh', 'x': 'ks',
+      'a': 'aah', 'e': 'eh', 'i': 'ih', 'o': 'ah', 'u': 'uh',
+      'ai': 'ay', 'ay': 'ay', 'eigh': 'ay', 'a_e': 'ay', 'i_e': 'eye', 'o_e': 'oh', 'u_e': 'oo',
+      'ee': 'ee', 'ea': 'ee', 'oo': 'oo', 'ou': 'oo', 'ui': 'oo', 'ue': 'oo', 'oe': 'oh',
+      'ar': 'ar', 'or': 'or', 'er': 'er', 'ir': 'er', 'air': 'air',
+      'ow': 'ow', 'aw': 'aw',
+      'sh': 'shhh', 'th': 'thh', 'ck': 'kuh', 'ng': 'ng', 'nk': 'nk', 'nd': 'nd',
+      'ce': 'sss', 'se': 'sss',
+      'bl': 'bl', 'br': 'br', 'cl': 'cl', 'dr': 'dr', 'fr': 'frr', 'gr': 'gr',
+      'pl': 'pl', 'sl': 'sl', 'sn': 'sn', 'st': 'st', 'sw': 'sw', 'wh': 'wuh'
+    };
+
+    function speakPhoneme(tileEl, chunk) {
+      tileEl.classList.add('speaking');
+      setTimeout(() => tileEl.classList.remove('speaking'), 450);
+      const cue = PHONIC_SOUNDS[chunk] || chunk;
+      speakText(cue, 0.75);
+    }
+
+    function blendPhonics(wordObj) {
+      if (!wordObj.phonics) {
+        speakText(wordObj.word, 0.7);
+        return;
+      }
+      let delay = 0;
+      wordObj.phonics.forEach((chunk) => {
+        setTimeout(() => {
+          speakText(PHONIC_SOUNDS[chunk] || chunk, 0.8);
+        }, delay);
+        delay += 520;
+      });
+      setTimeout(() => {
+        speakText(wordObj.word, 0.85);
+      }, delay + 180);
+    }
+
+    // =========================================================================
+    // 5. HONEST SPEECH RECOGNITION + PARENT MANUAL VERIFICATION (NO FALSE POSITIVES)
+    // =========================================================================
+    const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    function startPracticeSpeech(wordId) {
+      const w = WORDS.find(item => item.id === wordId);
+      const btn = document.getElementById(`speak-btn-${wordId}`);
+      const fb = document.getElementById(`fb-${wordId}`);
+
+      // Case 1: Browser does NOT support SpeechRecognition (or offline block)
+      if (!SpeechRecognitionAPI) {
+        showManualVerify(w, fb, '当前浏览器/离线环境暂不支持自动语音识别，请家长听孩子朗读后手动确认：');
+        return;
+      }
+
+      const recognition = new SpeechRecognitionAPI();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 3;
+
+      btn.classList.add('recording');
+      btn.innerHTML = '🎙️ 请大声读...';
+      fb.className = 'speech-feedback show';
+      fb.innerHTML = `正在聆听美式发音：<strong>"${w.word}"</strong>...`;
+
+      let handled = false;
+
+      recognition.onresult = (event) => {
+        handled = true;
+        btn.classList.remove('recording');
+        btn.innerHTML = '🎤 跟读挑战';
+
+        const transcripts = [];
+        for (let i = 0; i < event.results[0].length; i++) {
+          transcripts.push(event.results[0][i].transcript.toLowerCase().trim().replace(/[.,!?]/g, ''));
+        }
+        const bestHeard = transcripts[0] || '';
+        const accepted = w.homophones || [w.word.toLowerCase()];
+
+        const isMatch = transcripts.some(t =>
+          accepted.some(acc => t === acc || t.split(' ').includes(acc))
+        );
+
+        if (isMatch) {
+          awardStar(w.id);
+          fb.className = 'speech-feedback show success';
+          fb.innerHTML = `🎉 太棒了！识别到 <strong>"${bestHeard}"</strong>，发音准确，点亮 1 颗星星 ⭐！`;
+        } else {
+          fb.className = 'speech-feedback show retry';
+          fb.innerHTML = `
+            🤔 听到的是 <strong>"${bestHeard || '未听清'}"</strong>，和 <strong>"${w.word}"</strong> 有一点点差别，再试一次吧！
+            <div class="manual-verify-row">
+              <button class="btn-mini btn-mini-retry" onclick="speakText('${w.word}', 0.7)">🔊 再听一遍</button>
+              <button class="btn-mini btn-mini-ok" onclick="manualPass('${w.id}')">👍 家长确认读对了</button>
+            </div>
+          `;
+        }
+      };
+
+      recognition.onerror = (event) => {
+        handled = true;
+        btn.classList.remove('recording');
+        btn.innerHTML = '🎤 跟读挑战';
+        let reason = '未检测到声音或离线无法连接语音识别服务';
+        if (event.error === 'not-allowed') reason = '未开启麦克风权限';
+        if (event.error === 'no-speech') reason = '没有听到声音哦，请靠近麦克风大声读';
+        showManualVerify(w, fb, `⚠️ ${reason}。请家长听孩子跟读后确认：`);
+      };
+
+      recognition.onend = () => {
+        btn.classList.remove('recording');
+        btn.innerHTML = '🎤 跟读挑战';
+        if (!handled) {
+          showManualVerify(w, fb, '⚠️ 识别已结束但未捕获到清晰单词，请再试或由家长确认：');
+        }
+      };
+
+      try {
+        recognition.start();
+      } catch (e) {
+        btn.classList.remove('recording');
+        btn.innerHTML = '🎤 跟读挑战';
+        showManualVerify(w, fb, '⚠️ 麦克风启动受限，请家长听孩子跟读后确认：');
+      }
+    }
+
+    function showManualVerify(wordObj, fbEl, msg) {
+      fbEl.className = 'speech-feedback show manual';
+      fbEl.innerHTML = `
+        <div>${msg}</div>
+        <div class="manual-verify-row">
+          <button class="btn-mini btn-mini-ok" onclick="manualPass('${wordObj.id}')">👍 读对了 (+⭐)</button>
+          <button class="btn-mini btn-mini-retry" onclick="speakText('${wordObj.word}', 0.7)">🔄 听示范再练</button>
+        </div>
+      `;
+    }
+
+    function manualPass(wordId) {
+      awardStar(wordId);
+      const fb = document.getElementById(`fb-${wordId}`);
+      if (fb) {
+        fb.className = 'speech-feedback show success';
+        fb.innerHTML = `⭐ 家长已确认通过！真棒，获得 1 颗小星星！`;
+      }
+    }
+
+    function awardStar(wordId) {
+      state.mastered[wordId] = true;
+      saveProgress();
+      document.querySelectorAll(`[data-word-card="${wordId}"]`).forEach(card => {
+        card.classList.add('mastered');
+        const starEl = card.querySelector('.star-badge');
+        if (starEl) starEl.textContent = '⭐';
+      });
+    }
+
+    // =========================================================================
+    // 6. WORD CARD RENDERING (WITH PHONICS TILES & TWO-TIER SENTENCES)
+    // =========================================================================
+    function highlightCoreWord(sentence, word) {
+      const regex = new RegExp(`\\b(${word}s?|${word}es)\\b`, 'gi');
+      return sentence.replace(regex, '<span class="highlight-core">$1</span>');
+    }
+
+    function buildWordCardHTML(w) {
+      const isMastered = !!state.mastered[w.id];
+      const tier = state.sentenceTier[w.id] || 1;
+      const badgeMap = {
+        daily: '<span class="pedagogy-badge badge-daily">🌟 高频生活词</span>',
+        phonics: '<span class="pedagogy-badge badge-phonics">🔤 自然拼读词</span>',
+        story: '<span class="pedagogy-badge badge-story">📖 绘本核心词</span>'
+      };
+
+      const phonicsHTML = w.phonics ? `
+        <div class="phonics-bar">
+          <div class="phonics-tiles">
+            ${w.phonics.map(ch => `<button class="phoneme-tile" onclick="speakPhoneme(this, '${ch}')">${ch}</button>`).join('')}
+          </div>
+          <button class="blend-btn" onclick='blendPhonics(${JSON.stringify({word: w.word, phonics: w.phonics})})'>🔗 拼读连读</button>
+        </div>
+      ` : `
+        <div class="phonics-bar" style="background:#F8FAFC; border-color:#CBD5E1;">
+          <span style="font-size:0.76rem; color:#64748B; font-weight:700;">👁️ 整体认读词 (Sight / Whole Word)</span>
+          <button class="blend-btn" style="background:#64748B;" onclick="speakText('${w.word}', 0.65)">🐢 慢读</button>
+        </div>
+      `;
+
+      const activeSentence = tier === 1 ? w.s1 : w.s2;
+      const activeCn = tier === 1 ? w.s1cn : w.s2cn;
+
+      return `
+        <article class="word-card ${isMastered ? 'mastered' : ''}" data-word-card="${w.id}">
+          <div class="card-top-badges">
+            ${badgeMap[w.tag]}
+            <div class="star-badge">${isMastered ? '⭐' : '☆'}</div>
+          </div>
+
+          <div class="illus-box" style="background:${w.bg};" onclick="speakSentence('${w.id}')" title="点击插画听英文例句">
+            ${w.svg}
+            <span class="illus-hint">👆 点插画听例句</span>
+          </div>
+
+          <div class="card-body">
+            <div class="word-header-row" onclick="speakText('${w.word}')" title="点击听美式单词发音">
+              <div>
+                <span class="en-word">${w.word}</span>
+                <span class="ipa-tag">${w.ipa}</span>
+              </div>
+              <span class="cn-meaning">${w.cn}</span>
+            </div>
+
+            ${phonicsHTML}
+
+            <div class="sentence-box">
+              <div class="sentence-top">
+                <span style="font-size:0.72rem; font-weight:800; color:#64748B;">分级例句：</span>
+                <div class="tier-switch">
+                  <button class="tier-btn ${tier === 1 ? 'active' : ''}" onclick="setSentenceTier('${w.id}', 1)">Lv.1 基础句</button>
+                  <button class="tier-btn ${tier === 2 ? 'active' : ''}" onclick="setSentenceTier('${w.id}', 2)">Lv.2 拓展句</button>
+                </div>
+              </div>
+              <div class="sentence-en" id="sent-en-${w.id}" onclick="speakSentence('${w.id}')">
+                🔊 ${highlightCoreWord(activeSentence, w.word)}
+              </div>
+              <div class="sentence-cn" id="sent-cn-${w.id}">${activeCn}</div>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn-action btn-listen" onclick="speakText('${w.word}')">🔊 听单词</button>
+              <button class="btn-action btn-speak" id="speak-btn-${w.id}" onclick="startPracticeSpeech('${w.id}')">🎤 跟读挑战</button>
+            </div>
+
+            <div class="speech-feedback" id="fb-${w.id}"></div>
+          </div>
+        </article>
+      `;
+    }
+
+    function setSentenceTier(wordId, tier) {
+      state.sentenceTier[wordId] = tier;
+      renderDaily();
+      renderLibrary();
+    }
+
+    function speakSentence(wordId) {
+      const w = WORDS.find(item => item.id === wordId);
+      const tier = state.sentenceTier[wordId] || 1;
+      speakText(tier === 1 ? w.s1 : w.s2);
+    }
+
+    // =========================================================================
+    // 7. DAILY & LIBRARY RENDERERS
+    // =========================================================================
+    function renderDaily() {
+      const chipsEl = document.getElementById('dailyGroupChips');
+      chipsEl.innerHTML = CATEGORIES.map(c => {
+        const count = WORDS.filter(w => w.cat === c.id).length;
+        return `<button class="chip ${state.dailyCat === c.id ? 'active' : ''}" onclick="selectDailyCat('${c.id}')">${c.icon} ${c.name} (${count}词)</button>`;
+      }).join('');
+
+      const list = WORDS.filter(w => w.cat === state.dailyCat);
+      document.getElementById('dailyWordGrid').innerHTML = list.map(buildWordCardHTML).join('');
+      updateStarCounters();
+    }
+
+    function selectDailyCat(catId) {
+      state.dailyCat = catId;
+      renderDaily();
+    }
+
+    function renderLibraryFilters() {
+      const container = document.getElementById('libCategoryChips');
+      container.innerHTML = `<span class="filter-label">主题分类：</span>
+        <button class="chip ${state.libCat === 'all' ? 'active' : ''}" onclick="setLibCat('all')">全部 (50)</button>` +
+        CATEGORIES.map(c => `<button class="chip ${state.libCat === c.id ? 'active' : ''}" onclick="setLibCat('${c.id}')">${c.icon} ${c.name}</button>`).join('');
+    }
+
+    function setLibCat(catId) {
+      state.libCat = catId;
+      renderLibraryFilters();
+      renderLibrary();
+    }
+
+    function setLibTag(tag, btnEl) {
+      state.libTag = tag;
+      document.querySelectorAll('.tag-chip').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      renderLibrary();
+    }
+
+    function renderLibrary() {
+      const kw = (document.getElementById('libSearchInput').value || '').trim().toLowerCase();
+      const filtered = WORDS.filter(w => {
+        const matchCat = state.libCat === 'all' || w.cat === state.libCat;
+        const matchTag = state.libTag === 'all' || w.tag === state.libTag;
+        const matchKw = !kw || w.word.toLowerCase().includes(kw) || w.cn.includes(kw);
+        return matchCat && matchTag && matchKw;
+      });
+      const grid = document.getElementById('libWordGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; background:#FFF; border-radius:20px;">没有找到匹配的单词，换个筛选条件试试吧！</div>`;
+      } else {
+        grid.innerHTML = filtered.map(buildWordCardHTML).join('');
+      }
+    }
+
+    // =========================================================================
+    // 8. QUIZ MODULE
+    // =========================================================================
+    function setQuizMode(mode) {
+      state.quizMode = mode;
+      document.getElementById('qModeListen').classList.toggle('active', mode === 'listen');
+      document.getElementById('qModeLook').classList.toggle('active', mode === 'look');
+      nextQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      const shuffled = [...WORDS].sort(() => Math.random() - 0.5);
+      const target = shuffled[0];
+      const options = shuffled.slice(0, 4).sort(() => Math.random() - 0.5);
+      state.currentQuizWord = target;
+
+      const box = document.getElementById('quizContent');
+      if (state.quizMode === 'listen') {
+        box.innerHTML = `
+          <h3 style="font-size:1.15rem; margin-bottom:10px;">听一听美式发音，选出正确的绘本插画！</h3>
+          <button class="btn-action btn-listen" style="font-size:1.1rem; padding:12px 28px; border-radius:999px;" onclick="speakText('${target.word}')">
+            🔊 再听一遍单词
+          </button>
+          <div class="quiz-options">
+            ${options.map(opt => `
+              <div class="quiz-opt" style="background:${opt.bg};" onclick="checkQuizAnswer(this, '${opt.id}')">
+                ${opt.svg}
+              </div>
+            `).join('')}
+          </div>
+          <div id="quizFeedback" style="margin-top:16px; font-weight:800; font-size:1rem;"></div>
+        `;
+        setTimeout(() => speakText(target.word), 250);
+      } else {
+        box.innerHTML = `
+          <h3 style="font-size:1.15rem; margin-bottom:10px;">看一看这张插画，它对应的英文单词是哪一个？</h3>
+          <div style="width:150px; height:125px; margin:0 auto; border-radius:20px; background:${target.bg}; display:flex; align-items:center; justify-content:center; border:2px solid var(--border-soft);">
+            ${target.svg}
+          </div>
+          <div class="quiz-options">
+            ${options.map(opt => `
+              <div class="quiz-opt" onclick="checkQuizAnswer(this, '${opt.id}')">
+                <div style="font-size:1.5rem; font-weight:900;">${opt.word}</div>
+                <div style="font-size:0.85rem; color:#0284C7; font-weight:700;">${opt.ipa}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div id="quizFeedback" style="margin-top:16px; font-weight:800; font-size:1rem;"></div>
+        `;
+      }
+    }
+
+    function checkQuizAnswer(el, chosenId) {
+      const target = state.currentQuizWord;
+      const fb = document.getElementById('quizFeedback');
+      if (chosenId === target.id) {
+        el.classList.add('correct');
+        awardStar(target.id);
+        speakText(`Great job! ${target.word}`);
+        fb.style.color = '#059669';
+        fb.innerHTML = `🎉 答对啦！<strong>${target.word} (${target.cn})</strong>，点亮 1 颗星星 ⭐！正在切换下一题...`;
+        setTimeout(nextQuizQuestion, 1400);
+      } else {
+        el.classList.add('wrong');
+        speakText(target.word, 0.7);
+        fb.style.color = '#DC2626';
+        fb.innerHTML = `💪 差一点点，再仔细听一听 <strong>${target.ipa}</strong>，再选一次吧！`;
+      }
+    }
+
+    // =========================================================================
+    // 9. STORYBOOK MODULE (SLIDER + SHELF + RECYCLED SENTENCES + COMPREHENSION)
+    // =========================================================================
+    function renderStoryControls() {
+      const idx = state.currentStoryIdx;
+      document.getElementById('storySlider').value = idx;
+      document.getElementById('storyIndicator').textContent = `第 ${idx + 1} / ${STORIES.length} 本绘本`;
+
+      document.getElementById('storyTicks').innerHTML = STORIES.map((s, i) =>
+        `<span class="${i === idx ? 'active' : ''}" onclick="selectStory(${i})">${s.shortTitle}</span>`
+      ).join('');
+
+      document.getElementById('storyShelf').innerHTML = STORIES.map((s, i) => `
+        <button class="story-cover-btn ${i === idx ? 'active' : ''}" onclick="selectStory(${i})">
+          <div style="font-size:1.3rem;">📖</div>
+          <div style="font-size:0.8rem; font-weight:800;">${s.shortTitle}</div>
+        </button>
+      `).join('');
+    }
+
+    function selectStory(idx) {
+      state.currentStoryIdx = Math.max(0, Math.min(STORIES.length - 1, idx));
+      renderStoryControls();
+      renderCurrentStory();
+    }
+
+    function changeStory(delta) {
+      selectStory(state.currentStoryIdx + delta);
+    }
+
+    function renderCurrentStory() {
+      const story = STORIES[state.currentStoryIdx];
+      const reader = document.getElementById('storyReader');
+
+      const linesHTML = story.lines.map((line, i) => {
+        const w = WORDS.find(item => item.id === line.wordId) || WORDS[0];
+        return `
+          <div class="story-line" id="sline-${i}" onclick="playStoryLine(${i})">
+            <div class="story-line-illus" style="background:${w.bg};">${w.svg}</div>
+            <div style="flex:1;">
+              <div style="font-size:1.25rem; font-weight:900; color:var(--text-main);">🔊 ${line.en}</div>
+              <div style="font-size:0.9rem; color:var(--text-sub); margin-top:3px;">${line.cn}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const compHTML = `
+        <div class="story-comp-box">
+          <div style="font-weight:900; font-size:1rem; color:#166534;">🧠 ${story.question}</div>
+          <div class="comp-options">
+            ${story.options.map(opt => `
+              <button class="comp-btn" onclick="checkStoryComp(this, ${opt.correct})">${opt.text}</button>
+            `).join('')}
+          </div>
+          <div id="compFeedback" style="margin-top:8px; font-size:0.88rem; font-weight:800;"></div>
+        </div>
+      `;
+
+      reader.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;">
+          <h2 style="font-size:1.25rem; font-weight:900;">${story.title}</h2>
+          <button class="btn-action btn-listen" style="padding:9px 18px; border-radius:999px;" onclick="readWholeStory()">
+            ▶️ 全篇美音连读
+          </button>
+        </div>
+        ${linesHTML}
+        ${compHTML}
+      `;
+    }
+
+    function playStoryLine(lineIdx) {
+      const story = STORIES[state.currentStoryIdx];
+      document.querySelectorAll('.story-line').forEach(el => el.classList.remove('playing'));
+      const el = document.getElementById(`sline-${lineIdx}`);
+      if (el) el.classList.add('playing');
+      speakText(story.lines[lineIdx].en);
+    }
+
+    function readWholeStory() {
+      const story = STORIES[state.currentStoryIdx];
+      let delay = 0;
+      story.lines.forEach((line, idx) => {
+        setTimeout(() => playStoryLine(idx), delay);
+        delay += 2400;
+      });
+    }
+
+    function checkStoryComp(btn, isCorrect) {
+      const fb = document.getElementById('compFeedback');
+      if (isCorrect) {
+        btn.classList.add('correct');
+        speakText('Awesome! You understood the story!');
+        fb.style.color = '#15803D';
+        fb.textContent = '🎉 回答正确！你完全读懂这本小绘本啦！';
+      } else {
+        btn.classList.add('wrong');
+        fb.style.color = '#B91C1C';
+        fb.textContent = '🤔 再点上面的句子听一听，答案就在绘本里哦！';
+      }
+    }
+
+    // =========================================================================
+    // 10. TAB NAVIGATION & INITIALIZATION
+    // =========================================================================
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      btnEl.classList.add('active');
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`panel-${tabName}`).classList.add('active');
+
+      if (tabName === 'quiz' && !state.currentQuizWord) {
+        nextQuizQuestion();
+      }
+    }
+
+    // Boot
+    renderDaily();
+    renderLibraryFilters();
+    renderLibrary();
+    renderStoryControls();
+    renderCurrentStory();
+  </script>
+</body>
+</html>

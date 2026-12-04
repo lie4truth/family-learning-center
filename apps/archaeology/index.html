@@ -76,6 +76,13 @@
             display: block;
             width: 100%;
             height: auto;
+            aspect-ratio: 3 / 2;
+        }
+        .treasure-thumb svg,
+        #modalSvgContainer svg {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -296,7 +303,7 @@
             </p>
 
             <!-- 宝藏高清矢量展台 -->
-            <div class="my-4 mx-auto w-40 h-40 rounded-2xl bg-gradient-to-b from-stone-800 to-stone-950 border-4 border-amber-400 flex items-center justify-center p-3 shadow-inner">
+            <div class="my-4 mx-auto w-44 h-44 sm:w-48 sm:h-48 rounded-2xl bg-gradient-to-b from-stone-800 to-stone-950 border-4 border-amber-400 flex items-center justify-center p-3 shadow-inner">
                 <div id="modalSvgContainer" class="w-full h-full flex items-center justify-center"></div>
             </div>
 
@@ -901,28 +908,37 @@
         const ctx = mainCanvas.getContext('2d');
         const W = 840;
         const H = 560;
+        // iPad / Retina 屏幕按实际像素比渲染，最多 2 倍，避免画布放大发虚
+        const RENDER_SCALE = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
+
+        function setupCanvasResolution(canvas, context) {
+            canvas.width = Math.round(W * RENDER_SCALE);
+            canvas.height = Math.round(H * RENDER_SCALE);
+            context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
+            context.imageSmoothingEnabled = true;
+            context.imageSmoothingQuality = 'high';
+        }
 
         // 底层离屏画布 (探方石板 + 8件宝藏)
         const baseCanvas = document.createElement('canvas');
-        baseCanvas.width = W;
-        baseCanvas.height = H;
         const baseCtx = baseCanvas.getContext('2d');
 
         // 顶层离屏画布 (沙层纹理) + 独立遮罩画布 (maskCanvas)
         const sandCanvas = document.createElement('canvas');
-        sandCanvas.width = W;
-        sandCanvas.height = H;
         const sandCtx = sandCanvas.getContext('2d');
 
         const maskCanvas = document.createElement('canvas');
         maskCanvas.width = W;
         maskCanvas.height = H;
-        const maskCtx = maskCanvas.getContext('2d');
+        const maskCtx = maskCanvas.getContext('2d', { willReadFrequently: true });
 
         const maskedSandCanvas = document.createElement('canvas');
-        maskedSandCanvas.width = W;
-        maskedSandCanvas.height = H;
         const maskedSandCtx = maskedSandCanvas.getContext('2d');
+
+        // 遮罩画布保持 840x560：刷子边缘本身就是柔渐变，放大不显模糊，还能省下每帧的取样开销
+        [mainCanvas, baseCanvas, sandCanvas, maskedSandCanvas].forEach((canvas) => {
+            setupCanvasResolution(canvas, canvas.getContext('2d'));
+        });
 
         let activeTreasures = [];
         let particles = [];
@@ -1030,7 +1046,20 @@
                 const svgBlob = new Blob([item.svg], { type: 'image/svg+xml;charset=utf-8' });
                 const url = URL.createObjectURL(svgBlob);
                 img.onload = () => {
-                    loadedImages[item.id] = img;
+                    try {
+                        // 先栅格化成高分辨率位图，iPad / Safari 上画布里的矢量图更清晰
+                        const size = 256;
+                        const raster = document.createElement('canvas');
+                        raster.width = size;
+                        raster.height = size;
+                        const rctx = raster.getContext('2d');
+                        rctx.imageSmoothingEnabled = true;
+                        rctx.imageSmoothingQuality = 'high';
+                        rctx.drawImage(img, 0, 0, size, size);
+                        loadedImages[item.id] = raster;
+                    } catch (e) {
+                        loadedImages[item.id] = img;
+                    }
                     URL.revokeObjectURL(url);
                     loadedCount++;
                     if (loadedCount === ALL_TREASURES.length) callback();
@@ -1255,8 +1284,8 @@
            ========================================================= */
         function getCanvasCoords(clientX, clientY) {
             const rect = mainCanvas.getBoundingClientRect();
-            const scaleX = mainCanvas.width / rect.width;
-            const scaleY = mainCanvas.height / rect.height;
+            const scaleX = W / rect.width;
+            const scaleY = H / rect.height;
             return {
                 x: (clientX - rect.left) * scaleX,
                 y: (clientY - rect.top) * scaleY
@@ -1434,7 +1463,7 @@
                     if (item.foundInRun) {
                         slotEl.className = 'shelf-niche rounded-xl h-24 sm:h-28 flex flex-col items-center justify-center p-1.5 text-center cursor-pointer border-yellow-400 bg-amber-900/60 hover:scale-105 transition-transform shadow-md';
                         slotEl.innerHTML = `
-                            <div class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center">${item.svg}</div>
+                            <div class="treasure-thumb w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center">${item.svg}</div>
                             <span class="text-[11px] font-black text-amber-100 leading-tight mt-1 line-clamp-1">${item.name}</span>
                         `;
                         slotEl.onclick = () => openDiscoveryModal(item);
@@ -1523,7 +1552,7 @@
                                 if (unlocked) {
                                     return `
                                         <button onclick="openMuseumItemStory('${tr.id}')" class="rounded-xl p-1.5 bg-gradient-to-b from-amber-50 to-amber-100 border-2 border-amber-400 hover:scale-105 transition flex flex-col items-center text-center cursor-pointer shadow-xs">
-                                            <div class="w-11 h-11 flex items-center justify-center">${tr.svg}</div>
+                                            <div class="treasure-thumb w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center">${tr.svg}</div>
                                             <span class="text-[10px] font-black text-amber-950 leading-tight mt-1 line-clamp-1">${tr.name}</span>
                                         </button>
                                     `;
@@ -1615,15 +1644,15 @@
             ctx.clearRect(0, 0, W, H);
 
             // 1. 绘制底层探方与宝藏
-            ctx.drawImage(baseCanvas, 0, 0);
+            ctx.drawImage(baseCanvas, 0, 0, W, H);
 
             // 2. 合成带遮罩的顶层沙尘层
             maskedSandCtx.clearRect(0, 0, W, H);
             maskedSandCtx.globalCompositeOperation = 'source-over';
-            maskedSandCtx.drawImage(maskCanvas, 0, 0);
+            maskedSandCtx.drawImage(maskCanvas, 0, 0, W, H);
             maskedSandCtx.globalCompositeOperation = 'source-in';
-            maskedSandCtx.drawImage(sandCanvas, 0, 0);
-            ctx.drawImage(maskedSandCanvas, 0, 0);
+            maskedSandCtx.drawImage(sandCanvas, 0, 0, W, H);
+            ctx.drawImage(maskedSandCanvas, 0, 0, W, H);
 
             // 3. 沙尘雷达脉冲光环
             if (radarTarget && !radarTarget.foundInRun && radarTimer > 0) {

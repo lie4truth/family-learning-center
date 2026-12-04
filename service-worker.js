@@ -1,16 +1,18 @@
-const CACHE_NAME = "little-explorer-v3";
+const CACHE_NAME = "little-explorer-v5";
 const CORE = [
   "./", "./index.html", "./manifest.json",
   "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png",
   "./apps/archaeology/index.html",
   "./apps/english/index.html",
+  "./apps/english/book1/index.html",
+  "./apps/english/book2/index.html",
   "./apps/english2/index.html",
   "./apps/qianziwen/index.html"
 ];
 self.addEventListener("install", event => {
   event.waitUntil((async()=>{
     const c=await caches.open(CACHE_NAME);
-    await c.addAll(CORE);
+    await c.addAll(CORE.map(u=>new Request(u,{cache:"reload"})));
     await self.skipWaiting();
   })());
 });

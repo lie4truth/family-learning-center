@@ -50,8 +50,7 @@
   <div class="section-head"><h3>探索分类</h3><span>选择一个入口开始</span></div>
   <main class="grid">
     <button class="tile" data-app="chinese"><div class="tile-top"><div class="emoji blue">📖</div><span class="tag">语言 · 文化</span></div><h4>汉字与国学</h4><p>识字、朗读、古诗与经典启蒙</p><span class="arrow">↗</span></button>
-    <button class="tile" data-app="english"><div class="tile-top"><div class="emoji orange">🔤</div><span class="tag">语言 · 阅读</span></div><h4>英语启蒙</h4><p>认识单词，听一听，说一说，读故事</p><span class="arrow">↗</span></button>
-    <button class="tile" data-app="english2"><div class="tile-top"><div class="emoji orange">🦊</div><span class="tag">语言 · 进阶</span></div><h4>英语进阶 · 第二册</h4><p>50 个新单词，继续听、说、读、闯关</p><span class="arrow">↗</span></button>
+    <button class="tile" data-app="english"><div class="tile-top"><div class="emoji orange">🔤</div><span class="tag">语言 · 阅读</span></div><h4>英语启蒙</h4><p>第一册 + 第二册共 100 词，听、说、读、闯关</p><span class="arrow">↗</span></button>
     <button class="tile" data-app="science"><div class="tile-top"><div class="emoji green">🔬</div><span class="tag">科学 · 发现</span></div><h4>科学实验室</h4><p>观察自然，认识世界，探索为什么</p><span class="arrow">↗</span></button>
     <button class="tile" data-app="archaeology"><div class="tile-top"><div class="emoji purple">🦴</div><span class="tag">历史 · 游戏</span></div><h4>考古探险</h4><p>挖掘遗迹，寻找化石与古代宝藏</p><span class="arrow">↗</span></button>
     <button class="tile" data-app="math"><div class="tile-top"><div class="emoji yellow">🧩</div><span class="tag">逻辑 · 数学</span></div><h4>数学乐园</h4><p>数字、图形、规律与思维挑战</p><span class="arrow">↗</span></button>
@@ -72,8 +71,8 @@ const $=s=>document.querySelector(s);
 const toast=(s)=>{const t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)};
 function showModal(title,html){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=html;$('#modal').classList.add('show')}
 function stats(){let n=Number(localStorage.getItem('littleExplorerVisits')||0);$('#count').textContent=`已探索 ${n} 次`;$(`#bar`).style.width=Math.min(100,n*5)+'%'}
-const appRoutes={chinese:'./apps/qianziwen/index.html',english:'./apps/english/index.html',english2:'./apps/english2/index.html',archaeology:'./apps/archaeology/index.html'};
-document.querySelectorAll('[data-app]').forEach(b=>b.addEventListener('click',()=>{let id=b.dataset.app;let names={chinese:'汉字与国学',english:'英语启蒙',english2:'英语进阶 · 第二册',science:'科学实验室',archaeology:'考古探险',math:'数学乐园',art:'创意工坊',library:'我的探索收藏'};let n=Number(localStorage.getItem('littleExplorerVisits')||0)+1;localStorage.setItem('littleExplorerVisits',n);stats();if(appRoutes[id]){location.href=appRoutes[id];return;}showModal(names[id],`<p>这里是「${names[id]}」的专属入口。具体课程和小游戏将在后续逐个加入。</p><p>以后把对应作品放入网站的 <b>apps</b> 文件夹，再配置入口，就可以从这里启动。</p>`)}));
+const appRoutes={chinese:'./apps/qianziwen/index.html',english:'./apps/english/index.html',archaeology:'./apps/archaeology/index.html'};
+document.querySelectorAll('[data-app]').forEach(b=>b.addEventListener('click',()=>{let id=b.dataset.app;let names={chinese:'汉字与国学',english:'英语启蒙',science:'科学实验室',archaeology:'考古探险',math:'数学乐园',art:'创意工坊',library:'我的探索收藏'};let n=Number(localStorage.getItem('littleExplorerVisits')||0)+1;localStorage.setItem('littleExplorerVisits',n);stats();if(appRoutes[id]){location.href=appRoutes[id];return;}showModal(names[id],`<p>这里是「${names[id]}」的专属入口。具体课程和小游戏将在后续逐个加入。</p><p>以后把对应作品放入网站的 <b>apps</b> 文件夹，再配置入口，就可以从这里启动。</p>`)}));
 $('#installHelp').onclick=()=>showModal('添加到 iPad 主屏幕',`<ol><li>用 iPad 的 Safari 打开部署后的网站地址。</li><li>点击分享按钮（方框向上箭头）。</li><li>选择「添加到主屏幕」。</li><li>如果出现「作为网页 App 打开」，将它打开，再点「添加」。</li></ol><p>首次访问时请保持联网，等待页面加载完成。</p>`);
 $('#offlineHelp').onclick=()=>showModal('离线使用说明',`<ol><li>首次打开网站时保持联网，等待缓存安装完成。</li><li>先打开一次学习中心，确保首页显示正常。</li><li>之后可尝试开启飞行模式，再从主屏幕图标打开。</li></ol><p>新增游戏或更新网站后，需要联网重新打开一次，让新版本资源缓存到设备。</p>`);
 $('#reset').onclick=()=>{localStorage.removeItem('littleExplorerVisits');stats();toast('本机探索足迹已清空')};
