@@ -1,9 +1,10 @@
-const CACHE_NAME = "little-explorer-v2";
+const CACHE_NAME = "little-explorer-v3";
 const CORE = [
   "./", "./index.html", "./manifest.json",
   "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png",
   "./apps/archaeology/index.html",
   "./apps/english/index.html",
+  "./apps/english2/index.html",
   "./apps/qianziwen/index.html"
 ];
 self.addEventListener("install", event => {
